@@ -25,7 +25,8 @@ Một mô hình học máy bắt giao dịch bất hợp pháp có còn hoạt �
 notebooks/   6 notebook đã chạy xong, lưu sẵn output (xem notebooks/README.md để biết thứ tự và thời gian chạy)
 results/     preregistration.json (cấu hình phân tích cố định trước khi chạy, v3.0); CSV xuất từ notebook (nếu có)
 app/app.py   demo Streamlit: streamlit run app/app.py
-docs/        file ghi chú 
+docs/        index.html: trang web demo (Temporal AML Lab), mở trực tiếp hoặc qua GitHub Pages
+web/         script sinh dữ liệu JSON cho trang web, bộ kiểm tra số liệu, kịch bản demo (xem web/README.md)
 config.yaml  tài liệu hóa các tham số
 requirements.txt
 LICENSE      giấy phép MIT cho mã nguồn
