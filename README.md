@@ -1,7 +1,7 @@
 # Phát hiện giao dịch rủi ro (AML) theo thời gian: độ bền, giải thích và giám sát rủi ro mô hình
 
 Đồ án IE105 (Nhập môn bảo đảm và an ninh thông tin), Trường Đại học Công nghệ Thông tin, ĐHQG-HCM.
-Sinh viên: Huỳnh Tấn Kiệt (MSSV 24520900). Giảng viên hướng dẫn: [ĐIỀN TÊN GIẢNG VIÊN].
+Sinh viên: Huỳnh Tấn Kiệt (MSSV 24520900). Giảng viên hướng dẫn: PGS.TS Nguyễn Tấn Cầm.
 
 > **Mục đích học tập.** Repo này không phải một hệ thống AML sẵn sàng triển khai và không đưa ra kết luận pháp lý về tuân thủ AML của bất kỳ tổ chức nào. Các giá trị k = 20 (ngân sách cảnh báo) và các tỷ lệ chi phí r, c là **giả định minh họa**.
 
@@ -40,7 +40,6 @@ LICENSE      giấy phép MIT cho mã nguồn
 ## Dữ liệu (không có trong repo)
 - **Elliptic Data Set**: https://www.kaggle.com/datasets/ellipticco/elliptic-data-set. Giấy phép phi thương mại (Attribution-NonCommercial). Trích dẫn: Weber et al. (2019), *Anti-Money Laundering in Bitcoin: Experimenting with Graph Convolutional Networks for Financial Forensics*, KDD '19 Workshop on Anomaly Detection in Finance, arXiv:1908.02591.
 - **IBM AMLworld** (dữ liệu tổng hợp): Altman et al. (2023), *Realistic Synthetic Financial Transactions for Anti-Money Laundering Models*, NeurIPS 2023 Datasets and Benchmarks, arXiv:2306.16424. Kiểm tra giấy phép trên trang dataset trước khi dùng.
-- Bản sao dữ liệu cho giảng viên (Google Drive): [ĐIỀN LINK DRIVE]
 - Không đưa dữ liệu gốc vào repo (`.gitignore` đã chặn).
 
 ## Khả năng tái lập
