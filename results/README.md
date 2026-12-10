@@ -12,3 +12,7 @@
 | `policies.csv` | `reports_v2/` (notebook v2.2) | Tab 3: chi phí chính sách cảnh báo |
 
 Demo vẫn chạy khi thiếu tệp (tab tương ứng sẽ báo thiếu).
+
+CSV đã có sẵn trong repo (chỉ là số liệu tổng hợp, không có dữ liệu gốc Elliptic):
+- `reports_v2/`: xuất từ notebook v2.2
+- `reports_v31/`: xuất từ notebook v3.1
