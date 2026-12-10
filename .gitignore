@@ -1,0 +1,8 @@
+# Không đưa dữ liệu gốc vào repo (giấy phép Elliptic: phi thương mại; AMLworld: xem giấy phép trên Kaggle)
+data/
+elliptic_txs_*.csv
+*_Trans.csv
+*.zip
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
