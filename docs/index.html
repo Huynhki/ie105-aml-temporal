@@ -18,14 +18,16 @@
   --c-LR:#4D4D4D; --c-RF:#009E73; --c-XGB:#0072B2; --c-MLP:#D55E00; --c-MLPfix:#CC79A7;
   --head:"Exo 2","Be Vietnam Pro",system-ui,sans-serif;
   --body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --navh:92px;
+  --navh:100px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navh) + 12px);font-size:100%}
-html.pres{font-size:125%}
+html.pres{font-size:112.5%;scroll-padding-top:8px;scroll-snap-type:y proximity}
+html.pres section.sec,html.pres .snap{scroll-snap-align:start}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
 a{color:var(--accent)}
+main li,main .card,main .note,main .limit{overflow-wrap:anywhere}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid #F59E0B;outline-offset:2px;border-radius:4px}
 h1,h2,h3,h4{font-family:var(--head);color:var(--navy);line-height:1.2;margin:0 0 .5em}
 h3{font-size:1.15rem;font-weight:700}
@@ -94,7 +96,7 @@ body.pres main{padding-top:0}
 .dots button[aria-current=true]{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 8px var(--cyan)}
 
 /* intro */
-.intro{padding:56px 0 24px}
+.intro{padding-top:40px;padding-bottom:20px}
 .introgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center}
 .introgrid h1{font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(1.9rem,4.4vw,3.1rem);margin:0 0 .25em}
 .sub{font-size:1.1rem;color:var(--ink2);margin-bottom:.8em}
@@ -128,33 +130,57 @@ body.pres main{padding-top:0}
 .tour li b{font-family:var(--head);color:var(--cyan);display:block;letter-spacing:.06em}
 .playbtn{font-family:var(--head);font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--cyan);background:rgba(62,224,245,.12);color:#fff;border-radius:999px;padding:12px 26px;font-size:.95rem;cursor:pointer;box-shadow:0 0 18px rgba(62,224,245,.45)}
 .playbtn:hover{background:rgba(62,224,245,.28)}
-.tourcap{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(760px,calc(100vw - 24px));z-index:150;background:var(--night);color:#EAF2FF;border:1px solid var(--cyan);border-radius:12px;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.45),0 0 20px rgba(62,224,245,.35);display:none}
+/* tour caption: slim bar docked at the bottom, page gets matching padding while it runs */
+.tourcap{position:fixed;left:0;right:0;bottom:0;z-index:150;background:var(--night);color:#EAF2FF;border-top:2px solid var(--cyan);padding:8px 16px 10px;box-shadow:0 -6px 24px rgba(0,0,0,.35);display:none}
 .tourcap.on{display:block}
-.tourcap .st{font-family:var(--head);color:var(--cyan);font-weight:700;letter-spacing:.08em;font-size:.8rem;text-transform:uppercase}
-.tourcap p{margin:.3em 0 .6em}
-.tourcap .bar{height:3px;background:rgba(255,255,255,.2);border-radius:2px;margin-bottom:8px;overflow:hidden}
-.tourcap .bar i{display:block;height:100%;width:0;background:var(--cyan)}
-.tourcap button{font-family:var(--body);border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:6px;padding:4px 12px;cursor:pointer;margin-right:6px}
+.tourcap .bar{position:absolute;left:0;right:0;top:-2px;height:2px;background:rgba(255,255,255,.2);overflow:hidden}
+.tourcap .bar i{display:block;height:100%;width:0;background:#fff}
+.tourcap .in{max-width:1180px;margin:0 auto;display:flex;gap:6px 18px;align-items:center}
+.tourcap .tx{flex:1;min-width:0}
+.tourcap .st{font-family:var(--head);color:var(--cyan);font-weight:700;letter-spacing:.08em;font-size:.76rem;text-transform:uppercase}
+.tourcap p{margin:0;font-size:.9rem;line-height:1.4}
+.tourcap .bt{display:flex;gap:6px;flex:none}
+.tourcap button{font-family:var(--body);font-size:.85rem;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;white-space:nowrap}
 .tourcap button:hover{background:rgba(255,255,255,.16)}
-.spot{outline:3px solid var(--accent);outline-offset:6px;border-radius:10px}
+body.touring{padding-bottom:var(--capH,110px)}
+body.touring #totop{display:none}
+@media (max-width:700px){.tourcap .in{flex-direction:column;align-items:stretch}.tourcap p{font-size:.8rem;line-height:1.3}.tourcap .bt{justify-content:flex-end}}
+.spot{outline:3px solid var(--accent);outline-offset:4px;border-radius:10px}
 
 /* sections */
-section.sec{padding:30px 0 20px}
-.divider{display:flex;align-items:center;gap:18px;margin:34px 0 10px}
+section.sec{padding:14px 0 10px}
+.divider{display:flex;align-items:center;gap:18px;margin:12px 0 6px}
 .divider:before,.divider:after{content:"";flex:1;height:3px;background:var(--indigo);border-radius:2px}
 .divider h2{margin:0;font-size:clamp(.95rem,2.2vw,1.35rem);font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-align:center;color:var(--navy)}
-.lede{font-size:1.2rem;font-weight:500;color:var(--navy);text-align:center;max-width:860px;margin:0 auto 18px}
+.lede{font-size:1.05rem;font-weight:500;color:var(--navy);text-align:center;max-width:960px;margin:0 auto 10px;line-height:1.4}
+.sub-h{margin:14px 0 6px;scroll-margin-top:calc(var(--navh) + 8px)}
 .ref{border-left:4px solid var(--indigo);background:var(--panel);padding:8px 12px;font-size:.88rem;color:var(--ink2);border-radius:0 6px 6px 0;margin:10px 0 18px}
 .ref b{color:var(--navy)}
-.cols{display:grid;gap:16px}
-.cols.c2{grid-template-columns:1fr 1fr}
-.cols.c3{grid-template-columns:repeat(3,1fr)}
-@media (max-width:860px){.cols.c2,.cols.c3{grid-template-columns:1fr}}
-.card{margin:0 0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;box-shadow:0 2px 10px rgba(12,45,107,.06)}
-.card>h3{margin:0 0 6px;font-size:1rem}
+.cols{display:grid;gap:14px}
+.cols.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cols.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){.cols.c2,.cols.c3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){.cols.c2w{grid-template-columns:minmax(0,1fr)}}
+.card{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;box-shadow:0 2px 10px rgba(12,45,107,.06);min-width:0}
+.card>h3{margin:0 0 4px;font-size:.95rem}
+.chead{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;margin-bottom:4px}
+.chead h3{margin:0;font-size:.95rem;flex:1;min-width:0}
+.chead .exp{display:flex;gap:4px;flex:none}
+.chead .exp button{font-size:.72rem;font-family:var(--body);border:1px solid var(--indigo);background:#fff;color:var(--indigo);border-radius:5px;padding:1px 7px;cursor:pointer}
+.chead .exp button:hover{background:var(--indigo);color:#fff}
+.foot .srcl{line-height:1.35}
+.cols>.card:last-child,.cols>div>.card:last-child{margin-bottom:12px}
 .host{width:100%;overflow:hidden}
 .host svg{display:block;max-width:100%}
-.foot{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px;font-size:.82rem;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px}
+.host [tabindex]:focus{outline:none}
+.host [tabindex]:focus-visible{stroke:#F59E0B;stroke-width:3px}
+details.more{border:1px solid var(--line);border-radius:8px;padding:4px 12px;margin:8px 0 12px;background:var(--panel)}
+details.more>summary{cursor:pointer;font-weight:600;color:var(--navy);font-size:.9rem;padding:2px 0}
+details.more[open]>summary{margin-bottom:6px}
+details.more .ref{margin:8px 0 4px}
+details.more .fn{border-top:0;padding-top:0;margin:6px 0}
+.note.srcnote{margin:4px 0 0}
+.foot{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px;font-size:.78rem;color:var(--ink2);border-top:1px dashed var(--line);padding-top:5px}
 .foot .srcl{flex:1 1 260px}
 .foot button{font-size:.78rem;font-family:var(--body);border:1px solid var(--indigo);background:#fff;color:var(--indigo);border-radius:5px;padding:2px 9px;cursor:pointer}
 .foot button:hover{background:var(--indigo);color:#fff}
@@ -162,7 +188,8 @@ section.sec{padding:30px 0 20px}
 .b-seed95{color:#1D4ED8;border-color:#93B4F5;background:#EEF4FF}
 .b-boot_ts{color:#9A3412;border-color:#F3B78E;background:#FFF4EA}
 .b-none{color:#475569;border-color:#CBD5E1;background:#F8FAFC}
-.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin:0 0 12px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.seg button:focus-visible{outline-offset:-3px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end;margin:0 0 10px;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 .ctrl label,.ctrl .lab{font-size:.78rem;font-weight:600;color:var(--ink2);display:block;margin-bottom:2px}
 .ctrl select{font:inherit;font-size:.92rem;padding:5px 8px;border:1px solid #94A3B8;border-radius:6px;background:#fff;color:var(--ink);min-width:120px}
 .seg{display:inline-flex;border:1px solid #94A3B8;border-radius:6px;overflow:hidden}
@@ -181,8 +208,8 @@ section.sec{padding:30px 0 20px}
 .note{font-size:.88rem;color:var(--ink2)}
 .fn{font-size:.84rem;color:var(--ink2);border-top:1px solid var(--line);padding-top:6px;margin-top:10px}
 .fn:before{content:"† ";color:var(--warn);font-weight:700}
-.verdict{border:1px solid var(--line);border-left:5px solid var(--accent);background:#fff;border-radius:6px;padding:10px 14px;font-weight:500;margin:10px 0}
-.status{font-family:var(--head);font-weight:700;font-size:1.05rem;border:2px solid var(--navy);border-radius:10px;padding:10px 14px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;background:#fff}
+.verdict{border:1px solid var(--line);border-left:5px solid var(--accent);background:#fff;border-radius:6px;padding:8px 12px;font-weight:500;margin:8px 0;font-size:.93rem;line-height:1.45}
+.status{font-family:var(--head);font-weight:700;font-size:1.02rem;border:2px solid var(--navy);border-radius:10px;padding:7px 14px;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;background:#fff}
 .status .tt{color:var(--ink2);font-weight:600}
 .status.collapse{border-color:var(--bad);background:#FFF5F4}
 .status .mdl.bad{color:var(--bad)}
@@ -191,7 +218,10 @@ section.sec{padding:30px 0 20px}
 table.dt{width:100%;border-collapse:collapse;font-size:.9rem}
 table.dt th,table.dt td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 table.dt th{background:var(--panel);color:var(--navy);font-weight:600;position:sticky;top:0}
-.tw{overflow-x:auto;max-height:520px}
+.tw{overflow:auto;max-height:min(520px,56vh);max-width:100%;-webkit-overflow-scrolling:touch}
+.tw table.dt{min-width:560px}
+.tw table.dt.narrow{min-width:0}
+.card .tw{border:1px solid var(--line);border-radius:6px}
 .tag{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.82rem;border-radius:6px;padding:2px 9px;border:1.5px solid;white-space:nowrap}
 .t-supported{color:#0B6B49;border-color:#0B6B49;background:#E7F6EF}
 .t-partial{color:#8A5300;border-color:#B7791F;background:#FFF6E0}
@@ -233,6 +263,16 @@ footer li{margin-bottom:4px}
 footer .copy{text-align:center;font-size:.82rem;color:var(--ink2);margin-top:26px}
 #totop{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:1.2rem;display:none;z-index:90;box-shadow:0 3px 10px rgba(0,0,0,.15)}
 #totop.on{display:block}
+@media (max-width:600px){
+  #dtop,#dtop .ctrl{display:contents}
+  #dtop .status{position:sticky;top:var(--navh);z-index:30;margin:0;padding:4px 10px;font-size:.88rem;gap:2px 12px;border-radius:0 0 10px 10px}
+  #dtop .ctrl>div:first-child{position:sticky;top:calc(var(--navh) + var(--dsh,40px));z-index:29;background:#fff;padding:4px 0;border-bottom:1px solid var(--line)}
+  #dtop .ctrl>div:first-child label{display:none}
+  #dcharts .card{padding:8px}
+  #dtop .ctrl>*:not(:first-child){display:inline-block;vertical-align:top;margin:4px 10px 0 0}
+  #d .lede,#d .wrap>p{font-size:.85rem}
+}
+@media (max-width:700px){#totop{width:38px;height:38px;right:10px;bottom:10px;font-size:1rem;opacity:.88}.orb{opacity:.45}}
 #pexit{position:fixed;right:14px;top:12px;z-index:160;display:none}
 body.pres #pexit{display:block}
 #tip{position:fixed;z-index:300;max-width:300px;pointer-events:none;background:#0F172A;color:#fff;border-radius:8px;padding:8px 10px;font-size:.82rem;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.3);display:none}
@@ -278,7 +318,7 @@ const RQ = DATA.rq1, RP = DATA.replay, SG = DATA.signals, BU = DATA.budget, RT =
 const S = {
   lang: 'vi', pres: false,
   c: { model: 'RF', metric: 'pr_auc' },
-  d: { proto: 'PV', metric: 'p20', models: new Set(['LR', 'RF', 'XGB', 'MLP', 'MLPfix']), ci: false, t: 49, playing: false },
+  d: { proto: 'PV', metric: 'p20', models: new Set(['LR', 'RF', 'XGB', 'MLP', 'MLPfix']), ci: false, t: 43, playing: false },
   e: { drift: 'covariate', src: 'b10' },
   f: { model: 'XGB', policy: 'C1_k20', r: 10, period: '43-49' },
   g: { model: 'XGB', mode: 'D0', boot: false },
@@ -356,11 +396,12 @@ function card(o) {
   const host = h('div', { class: 'host', role: 'img', 'aria-label': o.title });
   const api = { host, rows: () => [], setLabel(t) { host.setAttribute('aria-label', t); } };
   const bar = h('div', { class: 'foot' },
-    h('span', { class: 'srcl' }, h('b', {}, L('Nguồn: ', 'Source: ')), o.src, ' ', ...(o.ci || []).map(ciBadge)),
+    h('span', { class: 'srcl' }, h('b', {}, L('Nguồn: ', 'Source: ')), o.src, ' ', ...(o.ci || []).map(ciBadge)));
+  const exp = h('span', { class: 'exp' },
     o.noimg ? null : h('button', { type: 'button', onclick: () => exportPng(host, o.id) }, 'PNG'),
     o.noimg ? null : h('button', { type: 'button', onclick: () => exportSvg(host, o.id) }, 'SVG'),
     h('button', { type: 'button', onclick: () => download(o.id + '.csv', new Blob([csvText(api.rows())], { type: 'text/csv' })) }, 'CSV'));
-  api.root = h('figure', { class: 'card' }, h('h3', {}, o.title), host, bar);
+  api.root = h('figure', { class: 'card' }, h('div', { class: 'chead' }, h('h3', {}, o.title), exp), host, bar);
   return api;
 }
 /* tooltips */
@@ -428,6 +469,10 @@ function secHead(letter, titleVi, titleEn, ledeVi, ledeEn) {
 }
 function go(id) { const e = document.getElementById(id); if (e) e.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }
 const fnote = txt => h('p', { class: 'fn', html: txt });
+/* long notes, footnotes and report cross-references live in a collapsed block so a chart plus its controls fit one screen */
+const notes = (...kids) => h('details', { class: 'more' }, h('summary', {}, L('Ghi chú & nguồn', 'Notes & sources')), ...kids);
+/* chart height follows the viewport so the control, the chart and its one-line conclusion stay on one screen */
+const chartH = (frac, min, max) => Math.max(min, Math.min(max, Math.round(innerHeight * frac)));
 const vnOnly = () => S.lang === 'en' ? h('p', { class: 'note' }, 'Text extracted from the report is shown in its original Vietnamese.') : h('span');
 /* nudge label positions apart so neighbouring labels do not overlap */
 function spreadY(items, gap = 14) {
@@ -450,6 +495,7 @@ function buildNav() {
   $('#totop').setAttribute('aria-label', L('Lên đầu trang', 'Back to top'));
 }
 const SECS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k'];
+const PSTOPS = ['a', 'b', 'c', 'd', 'e', 'e2', 'e3', 'f', 'g', 'g2', 'h', 'i', 'j', 'k'];
 function setActive() {
   let cur = 'a';
   for (const id of SECS) { const r = document.getElementById(id).getBoundingClientRect(); if (r.top < innerHeight * 0.35) cur = id; }
@@ -584,15 +630,15 @@ function buildC() {
   const ctrl = h('div', { class: 'ctrl' },
     seg(L('Mô hình', 'Model'), ['LR', 'RF', 'XGB', 'MLP'].map(m => ({ v: m, l: m, title: m === 'RF' ? '' : L('Không có dữ liệu P0 cho mô hình này', 'No P0 data for this model') })), st.model, v => { st.model = v; draw(); }),
     seg(L('Chỉ số', 'Metric'), [{ v: 'pr_auc', l: 'PR-AUC' }, { v: 'f1', l: 'F1' }], st.metric, v => { st.metric = v; draw(); }));
-  w.append(ctrl, h('div', { class: 'cols c2' }, h('div', {}, c1.root, info), c2.root), ciLegend());
-  w.append(h('div', { class: 'ref', html: `<b>${L('Lưu ý quan trọng', 'Important caveat')}:</b> ${L('kết quả này <u>không lặp lại trên AMLworld</u> (dữ liệu tổng hợp): chia ngẫu nhiên không thổi phồng điểm ở đó. Mức thổi phồng phụ thuộc bộ dữ liệu; xem mục H.', 'this result <u>does not replicate on AMLworld</u> (synthetic data): a random split does not inflate scores there. The size of the inflation depends on the dataset; see section H.')} <a href="#h">→ H</a>` }));
-  w.append(refBox(L('Mục 5.1 (RQ1); Bảng 5, 6; Hình 1, 4. Dữ liệu P0 (chia ngẫu nhiên) chỉ có cho Random Forest trong CSV (p0.csv).', 'Section 5.1 (RQ1); Tables 5, 6; Figures 1, 4. P0 (random split) data exist only for Random Forest in the CSVs (p0.csv).')));
+  w.append(ctrl, h('div', { class: 'cols c2' }, c1.root, c2.root));
+  w.append(h('div', { class: 'cols c2' }, info, h('div', { class: 'ref', style: 'margin:8px 0', html: `<b>${L('Lưu ý quan trọng', 'Important caveat')}:</b> ${L('kết quả này <u>không lặp lại trên AMLworld</u> (dữ liệu tổng hợp): chia ngẫu nhiên không thổi phồng điểm ở đó. Mức thổi phồng phụ thuộc bộ dữ liệu; xem mục H.', 'this result <u>does not replicate on AMLworld</u> (synthetic data): a random split does not inflate scores there. The size of the inflation depends on the dataset; see section H.')} <a href="#h">→ H</a>` })));
+  w.append(notes(ciLegend(), refBox(L('Mục 5.1 (RQ1); Bảng 5, 6; Hình 1, 4. Dữ liệu P0 (chia ngẫu nhiên) chỉ có cho Random Forest trong CSV (p0.csv).', 'Section 5.1 (RQ1); Tables 5, 6; Figures 1, 4. P0 (random split) data exist only for Random Forest in the CSVs (p0.csv).'))));
   sec.append(w);
 
   function draw() {
     const m = st.model, met = st.metric, isRF = m === 'RF';
     const t = pmRow('P1', m, '35-49'), val1 = isRF ? RQ.rf_summary.P1[met] : t[met], val0 = isRF ? RQ.rf_summary.P0[met] : null;
-    const W = widthOf(c1.host, 300), H = 350, mg = { l: 54, r: 14, t: 30, b: 46 };
+    const W = widthOf(c1.host, 300), H = chartH(.32, 230, 340), mg = { l: 54, r: 14, t: 30, b: 46 };
     const svg = mkSvg(c1.host, W, H);
     const x = d3.scaleBand().domain(['P0', 'P1']).range([mg.l, W - mg.r]).padding(.35), y = d3.scaleLinear([0, 1], [H - mg.b, mg.t]);
     svg.append('g').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(5)).call(axStyle).call(g => g.selectAll('.tick line').clone().attr('x2', W - mg.l - mg.r).attr('stroke', GRID));
@@ -629,7 +675,7 @@ function buildC() {
 
     /* post-43 PR-AUC with bootstrap interval */
     const rows = RQ.bootstrap_ap, base = collapse.base;
-    const W2 = widthOf(c2.host, 300), H2 = 340, m2 = { l: 70, r: 18, t: 16, b: 46 };
+    const W2 = widthOf(c2.host, 300), H2 = chartH(.32, 230, 340), m2 = { l: 70, r: 18, t: 16, b: 46 };
     const s2 = mkSvg(c2.host, W2, H2);
     const xx = d3.scaleLinear([0, Math.max(.2, d3.max(rows, r => r.boot_hi) * 1.08)], [m2.l, W2 - m2.r]), yy = d3.scaleBand().domain(rows.map(r => r.model)).range([m2.t, H2 - m2.b]).padding(.4);
     s2.append('g').attr('transform', `translate(0,${H2 - m2.b})`).call(d3.axisBottom(xx).ticks(6)).call(axStyle).call(g => g.selectAll('.tick line').clone().attr('y2', -(H2 - m2.b - m2.t)).attr('stroke', GRID));
@@ -668,7 +714,7 @@ function buildD() {
   const status = h('div', { class: 'status', 'aria-live': 'polite', id: 'dstatus' });
   const slider = h('input', { type: 'range', min: D_T0, max: D_T1, value: st.t, step: 1, id: 'dslider', 'aria-label': L('Mốc thời gian', 'Time step'), style: 'width:min(420px,70vw)', oninput: e => { stopPlay(); st.t = +e.target.value; draw(); } });
   const playBtn = h('button', { class: 'btn', type: 'button', id: 'dplay', onclick: () => st.playing ? stopPlay() : startPlay() }, '▶ Play');
-  const tlab = h('b', { id: 'dt', style: 'font-family:var(--head);font-size:1.1rem;color:var(--navy)' });
+  const tlab = h('b', { id: 'dt', style: 'font-family:var(--head);font-size:1.1rem;color:var(--navy);white-space:nowrap' });
   const ctrl = h('div', { class: 'ctrl' },
     h('div', {}, h('label', { for: 'dslider' }, L('Mốc t (30–49)', 'Time step t (30–49)')), h('div', { style: 'display:flex;gap:10px;align-items:center' }, slider, tlab)), playBtn,
     seg(L('Giao thức', 'Protocol'), [{ v: 'PV', l: 'PV' }, { v: 'P1', l: 'P1' }], st.proto, v => { st.proto = v; st.models = new Set(dModels().filter(m => st.models.has(m) || m === 'XGB')); buildLegend(); draw(); }),
@@ -678,36 +724,36 @@ function buildD() {
   const c1 = card({ id: 'fig_drift_replay_models', title: L('Hiệu năng từng mô hình theo mốc', 'Per-step model performance'), src: 'Hình 2 (fig:pvstep), Bảng 7; results/reports_v2/per_timestep.csv, n_ill từ Bảng A.1', ci: ['seed95'] });
   const c2 = card({ id: 'fig_drift_replay_signals', title: L('Sáu tín hiệu giám sát không nhãn, ngưỡng và báo động', 'Six label-free monitoring signals, thresholds and alarms'), src: 'Hình 5 (fig:signals), Bảng 10; results/reports_v2/signals.csv, events.csv', ci: ['seed95'] });
   const side = h('div', { class: 'card' });
-  w.append(status, ctrl, legendHost, c1.root, c2.root,
+  w.append(h('div', { id: 'dtop' }, status, ctrl, legendHost), h('div', { class: 'cols c2 c2w', id: 'dcharts' }, c1.root, c2.root), notes(ciLegend(),
     h('div', { class: 'cols c2' }, side, h('div', { class: 'card' }, h('h3', {}, L('Ghi chú về những gì không có trong dữ liệu', 'What the data do not contain')),
       h('p', { class: 'note' }, L('Không có PR-AUC theo từng mốc và không có bootstrap theo từng mốc trong dữ liệu: chỉ có precision@20 và F1 theo mốc (trung bình seed, kèm CI theo seed) và bootstrap theo giai đoạn (hộp bên cạnh). Không nội suy.', 'There is no per-step PR-AUC and no per-step bootstrap in the data: only per-step precision@20 and F1 (seed mean with seed CI) and period-level bootstrap (box beside this one). Nothing is interpolated.')),
       h('p', { class: 'note' }, L(`Quy tắc báo động: ${RP.alarm_rule} Mốc sụt (Bảng 10): F1 của mốc < 0.5 × F1 validation và có ≥ 10 ca bất hợp pháp; mốc 45 và 46 (5 và 2 ca) không đủ điều kiện nên không xét. Trục “n_ill” là số ca bất hợp pháp mỗi mốc; trần precision@20 = min(1, n_ill / 20).`, `Alarm rule: a signal alarms when it exceeds the maximum it reached on validation steps 30–34 (per-seed threshold), from step 35. Collapse step (Table 10): step F1 < 0.5 × validation F1 with ≥ 10 illicit cases; steps 45 and 46 (5 and 2 cases) do not qualify and are not scored. The “n_ill” axis is illicit cases per step; the precision@20 ceiling is min(1, n_ill / 20).`)),
       fnote(L('Mốc 45 và 46: precision@20 bị chặn trên bởi số ca (trần 0.25 và 0.10), nên dao động ở hai mốc này không nói được nhiều về mô hình.', 'Steps 45 and 46: precision@20 is capped by the number of cases (ceilings 0.25 and 0.10), so movement at these two steps says little about the model.')))),
-    refBox(L('Mục 5.2–5.3; Hình 2, 5; Bảng 7, 8, 10, A.1. Trạng thái và số báo động ở mốc t lấy từ events.csv và signals.csv; “báo động” tính khi ≥ 50% seed vượt ngưỡng.', 'Sections 5.2–5.3; Figures 2, 5; Tables 7, 8, 10, A.1. Status and alarm counts at step t come from events.csv and signals.csv; “alarm” counts when ≥ 50% of seeds exceed the threshold.')));
+    refBox(L('Mục 5.2–5.3; Hình 2, 5; Bảng 7, 8, 10, A.1. Trạng thái và số báo động ở mốc t lấy từ events.csv và signals.csv; “báo động” tính khi ≥ 50% seed vượt ngưỡng.', 'Sections 5.2–5.3; Figures 2, 5; Tables 7, 8, 10, A.1. Status and alarm counts at step t come from events.csv and signals.csv; “alarm” counts when ≥ 50% of seeds exceed the threshold.'))));
   sec.append(w);
 
   function buildLegend() {
     legendHost.replaceChildren(legendModels(dModels(), st.models, m => { st.models.has(m) ? st.models.delete(m) : st.models.add(m); buildLegend(); draw(); }));
-    const key = h('div', { class: 'note' }, L('Bấm tên mô hình để ẩn/hiện. ', 'Click a model to hide or show it. '), ciLegend());
-    legendHost.append(key);
+    legendHost.firstChild.append(h('span', { class: 'note', style: 'align-self:center' }, L('Bấm tên mô hình để ẩn/hiện.', 'Click a model to hide or show it.')));
   }
   function drawStatus() {
     const t = st.t, s = dStatus(t);
-    status.className = 'status' + (s.cls === 'bad' ? ' collapse' : '');
+    status.className = 'status' + (s.cls === 'bad' ? ' collapse' : '') + (status.classList.contains('spot') ? ' spot' : '');
     status.innerHTML = `<span class="tt">t = ${t}</span><span>${L('Mô hình', 'Model')}: <span class="mdl ${s.cls}">${s.m}</span>${s.cls === 'bad' || s.cls === 'ok' ? '.' : ''}</span>` +
       (s.n == null ? '' : `<span>${L('Tín hiệu báo động', 'Signals alarming')}: ${s.n}/6</span>`) +
-      (t >= 35 ? `<span class="tt" style="font-weight:500;font-family:var(--body)">${L('(trung bình theo seed; ngưỡng = max trên validation 30–34)', '(seed average; threshold = max on validation 30–34)')}</span>` : '');
+      '';
+    sec.style.setProperty('--dsh', status.offsetHeight + 'px');
     tlab.textContent = 't = ' + t;
     slider.value = t;
     playBtn.textContent = (st.playing ? '⏸ ' : '▶ ') + (st.playing ? L('Dừng', 'Pause') : 'Play');
   }
   function drawTop() {
-    const W = widthOf(c1.host, 320), compact = W < 560, H = compact ? 470 : 520;
-    const m = { l: 48, r: 48, t: 8, b: 30 }, ctxH = 52, pT = ctxH + 56, pB = H - m.b;
+    const W = widthOf(c1.host, 320), compact = W < 500, H = compact ? chartH(.3, 210, 250) : Math.max(280, Math.min(440, innerHeight - 470));
+    const m = { l: 48, r: 48, t: 8, b: 30 }, ctxH = 52, pT = ctxH + 34, pB = H - m.b;
     const svg = mkSvg(c1.host, W, H);
     /* context bar 1..49 */
     const cx = d3.scaleLinear([1, 49.999], [m.l, W - m.r]), segs = [[1, 29, L('train 1–29', 'train 1–29'), '#C7D2FE'], [30, 34, 'val 30–34', '#FDE68A'], [35, 49, 'test 35–49', '#BBF7D0']];
-    segs.forEach(([a, b, lab, col]) => { svg.append('rect').attr('x', cx(a)).attr('y', 14).attr('width', cx(b + 1) - cx(a)).attr('height', 22).attr('fill', col).attr('stroke', '#64748B'); svg.append('text').attr('x', (cx(a) + cx(b + 1)) / 2).attr('y', 29).attr('text-anchor', 'middle').attr('font-size', compact ? 10.5 : 12).attr('fill', INK).text(compact && b - a < 8 ? (a === 30 ? 'val' : '') : lab); });
+    segs.forEach(([a, b, lab, col]) => { svg.append('rect').attr('x', cx(a)).attr('y', 14).attr('width', cx(b + 1) - cx(a)).attr('height', 22).attr('fill', col).attr('stroke', '#64748B'); svg.append('text').attr('x', (cx(a) + cx(b + 1)) / 2).attr('y', 29).attr('text-anchor', 'middle').attr('font-size', compact ? 10.5 : 12).attr('fill', INK).text(b - a < 8 && W < 650 ? (a === 30 ? 'val' : '') : lab); });
     svg.append('line').attr('x1', cx(43)).attr('x2', cx(43)).attr('y1', 8).attr('y2', 42).attr('stroke', '#B42318').attr('stroke-width', 2.5);
     svg.append('text').attr('x', cx(43)).attr('y', 8).attr('text-anchor', 'middle').attr('font-size', 11).attr('font-weight', 700).attr('fill', '#B42318').text('43');
     svg.append('path').attr('d', `M${cx(st.t + .5) - 6},48 l6,-9 l6,9z`).attr('fill', '#111');
@@ -739,9 +785,10 @@ function buildD() {
       const cap = Math.min(1, RP.illicit_per_t.values[t] / 20);
       if (st.metric === 'p20') {
         svg.append('line').attr('x1', bw(t) - 2).attr('x2', bw(t) + bw.bandwidth() + 2).attr('y1', y(cap)).attr('y2', y(cap)).attr('stroke', '#111').attr('stroke-width', 2).attr('stroke-dasharray', '3 2');
-        svg.append('text').attr('x', px(t)).attr('y', y(cap) - 4).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', '#111').attr('font-weight', 600).text(L('trần ', 'cap ') + fmt(cap, 2));
+        svg.append('text').attr('x', t === 45 ? bw(t) + bw.bandwidth() : bw(t)).attr('y', y(cap) - 4).attr('text-anchor', t === 45 ? 'end' : 'start').attr('font-size', 11).attr('fill', '#111').attr('font-weight', 600).attr('stroke', '#fff').attr('stroke-width', 3).attr('paint-order', 'stroke').text(L('trần ', 'cap ') + fmt(cap, 2) + ' (n=' + RP.illicit_per_t.values[t] + ')');
+      } else {
+        svg.append('text').attr('x', px(t)).attr('y', pB - 6).attr('text-anchor', 'middle').attr('font-size', 10.5).attr('fill', INK2).text('n=' + RP.illicit_per_t.values[t]);
       }
-      svg.append('text').attr('x', px(t)).attr('y', pB - 6).attr('text-anchor', 'middle').attr('font-size', 10.5).attr('fill', INK2).text('n=' + RP.illicit_per_t.values[t]);
     });
     /* model lines */
     const key = st.metric;
@@ -762,13 +809,13 @@ function buildD() {
     c1.setLabel(L(`Hiệu năng theo mốc, ${st.proto}, đến t = ${st.t}`, `Per-step performance, ${st.proto}, up to t = ${st.t}`));
   }
   function drawSignals() {
-    const W = widthOf(c2.host, 320), compact = W < 560, rowH = compact ? 78 : 84, m = { l: 48, r: 48, t: 8, b: 30 };
-    const H = m.t + SIGS.length * rowH + m.b;
+    const W = widthOf(c2.host, 320), compact = W < 500, m = { l: 58, r: 40, t: 8, b: 30 };
+    const H = compact ? 330 : Math.max(280, Math.min(440, innerHeight - 470)), rowH = (H - m.t - m.b) / SIGS.length;
     const svg = mkSvg(c2.host, W, H);
     const bw = d3.scaleBand().domain(d3.range(D_T0, D_T1 + 1)).range([m.l, W - m.r]).paddingInner(.25).paddingOuter(.1), px = t => bw(t) + bw.bandwidth() / 2;
     const exp = [];
     SIGS.forEach((s, i) => {
-      const top = m.t + i * rowH + 16, bot = m.t + (i + 1) * rowH - 8, ser = RP.signals[s].series, thrs = RP.signals[s].thr_by_seed;
+      const top = m.t + i * rowH + 15, bot = m.t + (i + 1) * rowH - 5, ser = RP.signals[s].series, thrs = RP.signals[s].thr_by_seed;
       const thr = d3.mean(thrs), vals = ser.map(p => p.mean).concat(thrs);
       let lo = d3.min(vals), hi = d3.max(vals); const pad = (hi - lo || 1) * .12; lo = Math.max(0, lo - pad); hi += pad;
       const y = d3.scaleLinear([lo, hi], [bot, top]);
@@ -778,11 +825,11 @@ function buildD() {
       svg.append('rect').attr('x', bw(30)).attr('width', bw(34) + bw.bandwidth() - bw(30)).attr('y', top).attr('height', bot - top).attr('fill', '#FEF9C3').attr('opacity', .55);
       svg.append('line').attr('x1', bw(43) - 3).attr('x2', bw(43) - 3).attr('y1', top).attr('y2', bot).attr('stroke', '#B42318').attr('stroke-width', 1.5);
       svg.append('text').attr('x', m.l + 4).attr('y', top - 4).attr('font-size', 12.5).attr('font-weight', 700).attr('fill', SCOL[s]).text(s);
-      svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(3).tickFormat(d3.format('.2f'))).call(axStyle).selectAll('text').attr('font-size', 11);
+      svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(((a) => a.length > 2 ? [a[0], a[a.length - 1]] : a)(y.ticks(2))).tickFormat(y.tickFormat(2)).tickSize(3)).call(axStyle).selectAll('text').attr('font-size', 11);
       const spread = d3.max(thrs) - d3.min(thrs) > 1e-9;
       if (spread) thrs.forEach(tv => svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(tv)).attr('y2', y(tv)).attr('stroke', '#111').attr('stroke-width', 1).attr('opacity', .22));
       svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(thr)).attr('y2', y(thr)).attr('stroke', '#111').attr('stroke-width', 1.6).attr('stroke-dasharray', '6 3');
-      svg.append('text').attr('x', W - m.r - 3).attr('y', top - 4).attr('text-anchor', 'end').attr('font-size', 11).attr('fill', '#111').text(L('ngưỡng ', 'thr ') + fmt(thr, 3) + (spread ? L(' (trung bình theo seed; mờ = từng seed)', ' (seed mean; faint = per seed)') : ''));
+      svg.append('text').attr('x', W - m.r - 3).attr('y', top - 4).attr('text-anchor', 'end').attr('font-size', 11).attr('fill', '#111').text(L('ngưỡng ', 'thr ') + fmt(thr, 3) + (spread && W >= 680 ? L(' (trung bình theo seed; mờ = từng seed)', ' (seed mean; faint = per seed)') : ''));
       const cur = ser.filter(p => p.t <= st.t), ln = d3.line().x(p => px(p.t)).y(p => y(p.mean));
       svg.append('path').attr('d', ln(ser)).attr('fill', 'none').attr('stroke', SCOL[s]).attr('stroke-opacity', .2).attr('stroke-width', 1.5);
       svg.append('path').attr('d', ln(cur)).attr('fill', 'none').attr('stroke', SCOL[s]).attr('stroke-width', 2.2);
@@ -823,17 +870,17 @@ function startPlay() { window.__dStart && window.__dStart(); const b = $('#dplay
 const DRIFTS = ['none', 'covariate', 'concept', 'prior'];
 function heat(host, o) {
   /* o: rows[], cols[{k,l}], cell(r,c)->{v,txt,tip}, hl: column key */
-  const W = widthOf(host, 320), compact = W < 520, lw = compact ? 118 : 150, top = 56, rh = 38, H = top + o.rows.length * rh + 8;
+  const W = widthOf(host, 320), compact = W < 520, lw = compact ? 118 : 150, top = 50, rh = 34, H = top + o.rows.length * rh + 8;
   const svg = mkSvg(host, W, H), cw = (W - lw - 6) / o.cols.length;
   const col = d3.scaleLinear([0, .5, 1], ['#FFFFFF', '#A5B4FC', '#312E81']).clamp(true);
-  o.cols.forEach((c, j) => svg.append('text').attr('x', lw + j * cw + cw / 2).attr('y', top - 10).attr('text-anchor', 'middle').attr('font-size', compact ? 11 : 12.5).attr('font-weight', 700).attr('fill', INK).text(c.l));
+  o.cols.forEach((c, j) => svg.append('text').attr('x', lw + j * cw + cw / 2).attr('y', top - 8).attr('text-anchor', 'middle').attr('font-size', compact ? 11 : 12.5).attr('font-weight', 700).attr('fill', INK).text(c.l));
   o.rows.forEach((r, i) => {
     svg.append('text').attr('x', lw - 8).attr('y', top + i * rh + rh / 2 + 4).attr('text-anchor', 'end').attr('font-size', compact ? 11 : 12.5).attr('font-weight', 600).attr('fill', SCOL[r] || INK).text(r);
     o.cols.forEach((c, j) => {
       const cell = o.cell(r, c); if (!cell) return;
       const g = svg.append('g').datum(cell).call(tipify, d => d.tip, d => d.src || '');
       g.append('rect').attr('x', lw + j * cw + 1).attr('y', top + i * rh + 1).attr('width', cw - 2).attr('height', rh - 2).attr('fill', cell.v == null ? '#F1F5F9' : col(cell.v)).attr('stroke', c.k === o.hl ? '#F59E0B' : '#CBD5E1').attr('stroke-width', c.k === o.hl ? 3 : 1);
-      g.append('text').attr('x', lw + j * cw + cw / 2).attr('y', top + i * rh + rh / 2 + 4).attr('text-anchor', 'middle').attr('font-size', compact ? 11 : 12.5).attr('fill', cell.v != null && cell.v > .55 ? '#fff' : INK).text(cell.txt);
+      g.append('text').attr('x', lw + j * cw + cw / 2).attr('y', top + i * rh + rh / 2 + 4).attr('text-anchor', 'middle').attr('font-size', compact ? 11 : 12.5).attr('fill', cell.v != null && cell.v > .55 ? '#fff' : INK).text(compact && cell.short ? cell.short : cell.txt);
     });
   });
   return svg;
@@ -849,23 +896,28 @@ function buildE() {
   const ctl1 = h('div', { class: 'ctrl' }, seg(L('Nguồn số liệu', 'Data source'), [{ v: 'b10', l: L('Bảng 10 · 10 seed (seed95)', 'Table 10 · 10 seeds (seed95)') }, { v: 'b19', l: L('Bảng 19 · 5 seed (boot_ts)', 'Table 19 · 5 seeds (boot_ts)') }], st.src, v => { st.src = v; buildE(); }));
   const nValid = VALID.length, nEvt = EVT.length;
   const fp10 = SG.detection_10seeds.rows.filter(r => r.fpr.mean > 0).length, fp19 = SG.bootstrap_5seeds.rows.filter(r => r.fpr.value > 0).length;
-  const verdict1 = h('div', { class: 'verdict', html: L(`<b>${nValid} mốc hợp lệ (${nValid - nEvt} bình thường, ${nEvt} sụt).</b> TPR = 0 ở cả sáu tín hiệu trên ${nEvt} mốc sụt (${EVT.join(', ')}). Báo động giả (FPR > 0): ${fp10}/6 tín hiệu theo Bảng 10 (10 seed), ${fp19}/6 theo Bảng 19 (5 seed).`, `<b>${nValid} valid steps (${nValid - nEvt} normal, ${nEvt} collapse).</b> TPR = 0 for all six signals on the ${nEvt} collapse steps (${EVT.join(', ')}). False alarms (FPR > 0): ${fp10}/6 signals in Table 10 (10 seeds), ${fp19}/6 in Table 19 (5 seeds).`) });
+  const b10 = st.src === 'b10', fpSel = b10 ? fp10 : fp19;
+  const verdict1 = h('div', { class: 'verdict', html: L(`<b>${nValid} mốc hợp lệ (${nValid - nEvt} bình thường, ${nEvt} sụt).</b> Trên ${nEvt} mốc sụt (${EVT.join(', ')}), TPR = 0 ở cả sáu tín hiệu. Báo động giả (FPR > 0) ở ${fpSel}/6 tín hiệu theo ${b10 ? 'Bảng 10 (10 seed)' : 'Bảng 19 (5 seed)'}.`, `<b>${nValid} valid steps (${nValid - nEvt} normal, ${nEvt} collapse).</b> On the ${nEvt} collapse steps (${EVT.join(', ')}) TPR = 0 for all six signals. False alarms (FPR > 0) occur for ${fpSel}/6 signals in ${b10 ? 'Table 10 (10 seeds)' : 'Table 19 (5 seeds)'}.`) });
+  const note1 = h('p', { class: 'note srcnote', html: b10
+    ? L('<b>Bảng 10:</b> trung bình 10 seed, kèm CI 95% theo seed. AUROC 0.5 là mức ngẫu nhiên; nhiều tín hiệu có AUROC dưới 0.5.', '<b>Table 10:</b> mean of 10 seeds with seed-level 95% CI. AUROC 0.5 is chance; several signals have AUROC below 0.5.')
+    : L('<b>Bảng 19:</b> 5 seed, khoảng bootstrap theo mốc. Với AUROC, mức ngẫu nhiên là 0.5, nên khoảng “không chứa 0” không cho biết tín hiệu tốt; nhiều giá trị AUROC nằm dưới 0.5.', '<b>Table 19:</b> 5 seeds, time-step bootstrap intervals. For AUROC chance is 0.5, so an interval that “excludes 0” does not make a signal good; several AUROC values are below 0.5.') });
   /* injected */
   const ci2 = card({ id: 'fig_injected_tpr', title: L('Drift tiêm có đáp án: tỷ lệ mốc có báo động theo loại drift', 'Injected drift with ground truth: share of steps with an alarm by drift type'), src: 'Bảng 23 (tab:injtpr), Hình 12; notebook v3.2 (3 seed)', ci: ['seed95'] });
   const c3 = card({ id: 'fig_injected_perf', title: L('Hiệu năng mô hình dưới drift tiêm đã chọn (precision@20)', 'Model performance under the selected injected drift (precision@20)'), src: 'Bảng 22 (tab:injperf); notebook v3.2 (3 seed)', ci: ['seed95'] });
   const ctl2 = h('div', { class: 'ctrl' }, seg(L('Loại drift tiêm', 'Injected drift type'), DRIFTS.map(d => ({ v: d, l: d })), st.drift, v => { st.drift = v; drawInj(); }));
   const inj = h('div', { class: 'verdict', 'aria-live': 'polite' });
   const lab = SG.label_conditional.numbers, lc = card({ id: 'fig_label_conditional', title: L('Drift tập trung ở lớp bất hợp pháp', 'Drift is concentrated in the illicit class'), src: 'Bảng 16 (tab:labelcond); notebook v3.0', ci: ['none'] });
-  w.append(h('h3', {}, L('E1 · Sáu tín hiệu trên sự kiện thật (mốc 43)', 'E1 · Six signals on the real event (step 43)')), ctl1, c1.root, verdict1, ciLegend(),
-    fnote(L(`Báo động giả: Bảng 19 (5 seed, bootstrap) cho ${fp19}/6 tín hiệu có FPR > 0, còn Bảng 10 (10 seed, trung bình theo seed) cho ${fp10}/6 (ks_score có FPR 0.013). Hai nguồn không thống nhất được thành một con số; web giữ cả hai. Báo cáo không ghi “4/6”.`, `False alarms: Table 19 (5 seeds, bootstrap) gives ${fp19}/6 signals with FPR > 0, Table 10 (10 seeds, seed means) gives ${fp10}/6 (ks_score FPR 0.013). The two sources cannot be merged into one figure, so both are kept. The report does not state “4/6”.`)),
-    h('h3', { style: 'margin-top:20px' }, L('E2 · Thí nghiệm tiêm drift', 'E2 · Injected-drift experiment')), ctl2, h('div', { class: 'cols c2' }, ci2.root, c3.root), inj,
-    fnote(L('Bảng 23: “tỷ lệ mốc từ T0 có báo động; cột none là mức báo động nền”. Concept bằng none ở 5/6 tín hiệu; riêng shap_1mJaccard là 0.10 so với 0.05 (báo cáo chỉ nêu psi_n_gt_025, SHAP-Spearman và KS).', 'Table 23: “share of steps from T0 with an alarm; the none column is the background alarm rate”. Concept equals none for 5/6 signals; shap_1mJaccard alone differs (0.10 vs 0.05). The report cites only psi_n_gt_025, SHAP-Spearman and KS.')),
-    h('h3', { style: 'margin-top:20px' }, L('E3 · Drift nằm ở đâu? (RQ5, thăm dò)', 'E3 · Where is the drift? (RQ5, exploratory)')), h('div', { class: 'cols c2' }, lc.root,
+  w.append(h('div', { id: 'e1', class: 'snap' }, h('h3', { class: 'sub-h' }, L('E1 · Sáu tín hiệu trên sự kiện thật (mốc 43)', 'E1 · Six signals on the real event (step 43)')), ctl1,
+      h('div', { class: 'cols c2 c2w' }, c1.root, h('div', {}, verdict1, note1)),
+      notes(ciLegend(), fnote(L(`Hai bảng cho số tín hiệu có FPR > 0 khác nhau: Bảng 19 (5 seed, bootstrap) ${fp19}/6, Bảng 10 (10 seed, trung bình theo seed) ${fp10}/6 (ks_score có FPR 0.013). Chúng không gộp được thành một con số nên trang giữ cả hai; báo cáo không ghi “4/6”.`, `The two tables differ in how many signals have FPR > 0: Table 19 (5 seeds, bootstrap) ${fp19}/6, Table 10 (10 seeds, seed means) ${fp10}/6 (ks_score FPR 0.013). They cannot be merged into one figure, so both are kept; the report does not state “4/6”.`)))),
+    h('div', { id: 'e2', class: 'snap' }, h('h3', { class: 'sub-h' }, L('E2 · Thí nghiệm tiêm drift', 'E2 · Injected-drift experiment')), ctl2, h('div', { class: 'cols c2 c2w' }, ci2.root, c3.root), inj,
+      notes(ciLegend(), fnote(L('Bảng 23: “tỷ lệ mốc từ T0 có báo động; cột none là mức báo động nền”. Concept bằng none ở 5/6 tín hiệu; riêng shap_1mJaccard là 0.10 so với 0.05 (báo cáo chỉ nêu psi_n_gt_025, SHAP-Spearman và KS).', 'Table 23: “share of steps from T0 with an alarm; the none column is the background alarm rate”. Concept equals none for 5/6 signals; shap_1mJaccard alone differs (0.10 vs 0.05). The report cites only psi_n_gt_025, SHAP-Spearman and KS.')))),
+    h('div', { id: 'e3', class: 'snap' }, h('h3', { class: 'sub-h' }, L('E3 · Drift nằm ở đâu? (RQ5, thăm dò)', 'E3 · Where is the drift? (RQ5, exploratory)')), h('div', { class: 'cols c2' }, lc.root,
       h('div', { class: 'card' }, h('h3', {}, L('Hai điểm cần nhớ', 'Two things to remember')),
         h('p', {}, L(`PSI của lớp bất hợp pháp ${fmt(lab.illicit_mean_psi, 3)} so với ${fmt(lab.null_licit_mean_psi, 3)} của đối chứng hợp pháp cùng cỡ mẫu (gấp khoảng ${fmt(lab.ratio_illicit_to_null, 1)} lần).`, `Illicit-class PSI is ${fmt(lab.illicit_mean_psi, 3)} vs ${fmt(lab.null_licit_mean_psi, 3)} for a size-matched licit control (about ${fmt(lab.ratio_illicit_to_null, 1)}×).`)),
         h('p', {}, L(`Mô hình học trên mốc 35–42 đạt PR-AUC ${fmt(lab.pre_to_post_pr_auc, 3)} sau mốc 43, so với ${fmt(lab.train1_34_to_post_pr_auc, 3)} khi học trên mốc 1–34.`, `A model trained on steps 35–42 reaches PR-AUC ${fmt(lab.pre_to_post_pr_auc, 3)} after step 43, vs ${fmt(lab.train1_34_to_post_pr_auc, 3)} when trained on steps 1–34.`)),
-        h('p', { class: 'note' }, L('Gợi ý concept drift, nhất quán với kết quả, nhưng chưa chứng minh nguyên nhân (RQ5 ủng hộ một phần). Autoencoder không giám sát cũng không phát hiện được giao dịch bất hợp pháp (precision@20 sau mốc 43 ≈ 0.007, Bảng 24).', 'Suggests concept drift and is consistent with it, but does not establish the cause (RQ5 partly supported). The unsupervised autoencoder also fails to find illicit transactions (post-43 precision@20 ≈ 0.007, Table 24).')))),
-    refBox(L('Mục 5.3–5.4, 5.8–5.9; Bảng 10, 16, 19, 22–24; Hình 5, 9, 12. Drift tiêm là nhân tạo (xem Hạn chế).', 'Sections 5.3–5.4, 5.8–5.9; Tables 10, 16, 19, 22–24; Figures 5, 9, 12. Injected drift is artificial (see Limitations).')));
+        h('p', { class: 'note' }, L('Gợi ý concept drift, nhất quán với kết quả, nhưng chưa chứng minh nguyên nhân (RQ5 ủng hộ một phần). Autoencoder không giám sát cũng không phát hiện được giao dịch bất hợp pháp (precision@20 sau mốc 43 ≈ 0.007, Bảng 24).', 'Suggests concept drift and is consistent with it, but does not establish the cause (RQ5 partly supported). The unsupervised autoencoder also fails to find illicit transactions (post-43 precision@20 ≈ 0.007, Table 24).'))))),
+    notes(refBox(L('Mục 5.3–5.4, 5.8–5.9; Bảng 10, 16, 19, 22–24; Hình 5, 9, 12. Drift tiêm là nhân tạo (xem Hạn chế).', 'Sections 5.3–5.4, 5.8–5.9; Tables 10, 16, 19, 22–24; Figures 5, 9, 12. Injected drift is artificial (see Limitations).'))));
   sec.append(w);
 
   /* E1 heatmap */
@@ -874,13 +926,12 @@ function buildE() {
   heat(c1.host, {
     rows: SIGS, cols, cell: (s, c) => {
       const r = sg.find(x => x.signal === s), o = r[c.k];
-      if (st.src === 'b10') return { v: o.mean, txt: pm(o, 3), tip: `<b>${s}</b> ${c.l}<br>${pm(o, 3)} (seed95, 10 seed)`, src: 'Bảng 10 · detection.csv' };
-      return { v: o.value, txt: `${fmt(o.value, 2)} [${fmt(o.lo, 2)}; ${fmt(o.hi, 2)}]`, tip: `<b>${s}</b> ${c.l}<br>${fmt(o.value, 3)} [${fmt(o.lo, 3)}; ${fmt(o.hi, 3)}] (boot_ts)<br>${o.excludes_zero ? L('khoảng không chứa 0', 'interval excludes 0') : L('khoảng chứa 0', 'interval contains 0')}`, src: 'Bảng 19' };
+      if (st.src === 'b10') return { v: o.mean, txt: pm(o, 3), short: fmt(o.mean, 3), tip: `<b>${s}</b> ${c.l}<br>${pm(o, 3)} (seed95, 10 seed)`, src: 'Bảng 10 · detection.csv' };
+      return { v: o.value, short: fmt(o.value, 2), txt: `${fmt(o.value, 2)} [${fmt(o.lo, 2)}; ${fmt(o.hi, 2)}]`, tip: `<b>${s}</b> ${c.l}<br>${fmt(o.value, 3)} [${fmt(o.lo, 3)}; ${fmt(o.hi, 3)}] (boot_ts)<br>${c.k === 'auroc' ? L('mức ngẫu nhiên của AUROC là 0.5', 'AUROC chance level is 0.5') : o.excludes_zero ? L('khoảng không chứa 0', 'interval excludes 0') : L('khoảng chứa 0', 'interval contains 0')}`, src: 'Bảng 19' };
     }
   });
   c1.setLabel(L('Heatmap AUROC, TPR, FPR của sáu tín hiệu; TPR bằng 0 ở cả sáu', 'Heatmap of AUROC, TPR, FPR for six signals; TPR is 0 for all six'));
   c1.rows = () => sg.map(r => st.src === 'b10' ? { signal: r.signal, auroc: r.auroc.mean, tpr: r.tpr.mean, fpr: r.fpr.mean, n_alarm: r.n_alarm.mean, first_alarm_median: r.first_alarm_median, first_event: r.first_event, ci: 'seed95' } : { signal: r.signal, auroc: r.auroc.value, auroc_lo: r.auroc.lo, auroc_hi: r.auroc.hi, tpr: r.tpr.value, tpr_lo: r.tpr.lo, tpr_hi: r.tpr.hi, fpr: r.fpr.value, fpr_lo: r.fpr.lo, fpr_hi: r.fpr.hi, ci: 'boot_ts' });
-  c1.host.insertAdjacentHTML('afterend', `<p class="note">${L('Với AUROC của Bảng 19, khoảng không chứa 0 chỉ là khoảng không chứa giá trị 0, không có nghĩa tín hiệu tốt (AUROC 0.5 là ngẫu nhiên; nhiều giá trị dưới 0.5).', 'For the AUROC in Table 19, “excludes 0” only means the interval does not contain 0, not that a signal is good (AUROC 0.5 is chance; several values are below 0.5).')}</p>`);
 
   function drawInj() {
     const d = st.drift, tp = SG.injected_tpr.parsed, pf = SG.injected_performance.parsed.find(x => x.drift === d);
@@ -949,9 +1000,9 @@ function buildF() {
   const c1 = card({ id: 'fig_budget_cost', title: L('Chi phí mỗi mốc theo chính sách, so với “không cảnh báo” và “cảnh báo ngẫu nhiên”', 'Cost per step by policy vs “no alert” and “random alert”'), src: 'Bảng 11–12 (tab:cost43, tab:costvsc0), Hình 6; results/reports_v2/policies.csv', ci: ['seed95'] });
   const c2 = card({ id: 'fig_budget_bootstrap', title: L('Hiệu chi phí so với không cảnh báo (bootstrap theo mốc)', 'Cost difference vs no alert (time-step bootstrap)'), src: 'Bảng 18 (tab:bootcost); chỉ giai đoạn 43–49', ci: ['boot_ts'] });
   const verdict = h('div', { class: 'verdict', 'aria-live': 'polite' });
-  w.append(ctrl, verdict, h('div', { class: 'cols c2' }, c1.root, c2.root), ciLegend(),
+  w.append(ctrl, verdict, h('div', { class: 'cols c2 c2w' }, c1.root, c2.root), notes(ciLegend(),
     fnote(L('Chi phí mỗi mốc = (số ca bỏ sót × r) + số cảnh báo (mỗi cảnh báo tốn 1 đơn vị điều tra); k và r là giả định minh họa. Hiệu bootstrap âm nghĩa là rẻ hơn không cảnh báo. Tổ hợp không có trong dữ liệu bị làm xám và không được ngoại suy.', 'Cost per step = (missed cases × r) + number of alerts (one investigation unit each); k and r are illustrative assumptions. A negative bootstrap difference means cheaper than no alert. Combinations absent from the data are greyed out and never extrapolated.')),
-    refBox(L('Mục 5.5 (RQ3); Bảng 11, 12, 18; Hình 6, 10. Chính sách: C0 ngưỡng cố định chọn trên validation; C1 top-k mỗi mốc; C2 ngưỡng thích ứng.', 'Section 5.5 (RQ3); Tables 11, 12, 18; Figures 6, 10. Policies: C0 fixed threshold chosen on validation; C1 top-k per step; C2 adaptive threshold.')));
+    refBox(L('Mục 5.5 (RQ3); Bảng 11, 12, 18; Hình 6, 10. Chính sách: C0 ngưỡng cố định chọn trên validation; C1 top-k mỗi mốc; C2 ngưỡng thích ứng.', 'Section 5.5 (RQ3); Tables 11, 12, 18; Figures 6, 10. Policies: C0 fixed threshold chosen on validation; C1 top-k per step; C2 adaptive threshold.'))));
   sec.append(w);
 
   const key = 'cost_r' + st.r, per = st.period, base = BU.baselines;
@@ -959,7 +1010,7 @@ function buildF() {
   const bars = [];
   BU.policies.filter(p => avail(st.model, p, per)).forEach(p => { const r = fRow(st.model, p, per); bars.push({ k: p, lab: polL(p), v: r[key].mean, ci: r[key].ci95, sel: p === st.policy, row: r }); });
   bars.push({ k: 'C_none', lab: L('không cảnh báo', 'no alert'), v: none[key].mean, ci: none[key].ci95, base: true }, { k: 'C_rand_k20', lab: L('ngẫu nhiên top-20', 'random top-20'), v: rnd[key].mean, ci: rnd[key].ci95, base: true });
-  const W = widthOf(c1.host, 320), compact = W < 520, m = { l: compact ? 112 : 160, r: 56, t: 10, b: 34 }, H = m.t + m.b + bars.length * 38;
+  const W = widthOf(c1.host, 320), compact = W < 520, m = { l: compact ? 112 : 160, r: 56, t: 10, b: 34 }, H = m.t + m.b + bars.length * 34;
   const svg = mkSvg(c1.host, W, H);
   const x = d3.scaleLinear([0, d3.max(bars, b => b.v + (b.ci || 0)) * 1.06], [m.l, W - m.r]), y = d3.scaleBand().domain(bars.map(b => b.k)).range([m.t, H - m.b]).padding(.3);
   svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(5)).call(axStyle).call(g => g.selectAll('.tick line').clone().attr('y2', -(H - m.b - m.t)).attr('stroke', GRID));
@@ -1028,16 +1079,16 @@ function buildG() {
   const c2 = card({ id: 'fig_retrain_bars', title: L('precision@20 trung bình mốc 43–49 theo chế độ', 'Mean precision@20 over steps 43–49 by mode'), src: mode.v31 ? 'results/reports_v31/performance_summary.csv (XGBoost, 3 seed)' : 'Bảng 13–14 (tab:rolling, tab:rollboot), Hình 8', ci: st.boot ? ['seed95', 'boot_ts'] : ['seed95'] });
   const c3 = card({ id: 'fig_model_order', title: L('Đảo thứ tự mô hình: cố định → huấn luyện lại D = 0', 'Model-order reversal: fixed → retrain D = 0'), src: 'Bảng 13 (tab:rolling); precision@20 mốc 43–49, 10 seed', ci: ['seed95'] });
   const info = h('div', { class: 'verdict', 'aria-live': 'polite' }), ben = h('div', { class: 'card' });
-  w.append(ctrl, info, h('div', { class: 'cols c2' }, c1.root, c2.root), h('div', { class: 'cols c2' }, ben, c3.root), ciLegend(),
+  w.append(ctrl, info, h('div', { class: 'cols c2 c2w', id: 'g1' }, c1.root, c2.root), h('div', { class: 'cols c2 c2w snap', id: 'g2' }, ben, c3.root), notes(ciLegend(),
     fnote(L('MLP ở chế độ cố định chính là MLPfix 30 epoch. Đường cong theo mốc chỉ có cho mốc 40–49 (Bảng D.1, không có CI theo mốc). Các lịch của v3.1 chỉ chạy với XGBoost (3 seed) nên các mô hình khác bị vô hiệu ở những chế độ đó.', 'MLP in the fixed mode is MLPfix with 30 epochs. Per-step curves exist only for steps 40–49 (Table D.1, no per-step CI). The v3.1 schedules ran XGBoost only (3 seeds), so other models are disabled in those modes.')),
-    refBox(L('Mục 5.6–5.7 (RQ4); Bảng 13, 14, 15, 20, 21, D.1; Hình 7, 8, 11. D là độ trễ nhãn (số mốc).', 'Sections 5.6–5.7 (RQ4); Tables 13, 14, 15, 20, 21, D.1; Figures 7, 8, 11. D is the label delay (in steps).')));
+    refBox(L('Mục 5.6–5.7 (RQ4); Bảng 13, 14, 15, 20, 21, D.1; Hình 7, 8, 11. D là độ trễ nhãn (số mốc).', 'Sections 5.6–5.7 (RQ4); Tables 13, 14, 15, 20, 21, D.1; Figures 7, 8, 11. D is the label delay (in steps).'))));
   sec.append(w);
 
   /* curve */
   const T = RT.per_timestep_40_49.t, rows = RT.per_timestep_40_49.rows.filter(r => r.model === st.model);
   const mc = MCOL[st.model];
   {
-    const W = widthOf(c1.host, 320), H = 320, m = { l: 48, r: 14, t: 12, b: 34 }, svg = mkSvg(c1.host, W, H);
+    const W = widthOf(c1.host, 320), H = chartH(.4, 250, 340), m = { l: 48, r: 50, t: 12, b: 34 }, svg = mkSvg(c1.host, W, H);
     const x = d3.scalePoint(T, [m.l, W - m.r]).padding(.3), y = d3.scaleLinear([0, 1.02], [H - m.b, m.t]);
     svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5)).call(axStyle).call(g => g.selectAll('.tick line').clone().attr('x2', W - m.l - m.r).attr('stroke', GRID));
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x)).call(axStyle);
@@ -1053,7 +1104,7 @@ function buildG() {
       svg.append('g').selectAll('path').data(r.values.map((v, i) => ({ v, t: T[i] }))).join('path').attr('transform', d => `translate(${x(d.t)},${y(d.v)})`).attr('d', symPath(MSYM[st.model], on ? 70 : 40)).attr('fill', r.mode === 'fixed' ? '#fff' : mc).attr('stroke', mc).attr('stroke-width', 1.5).attr('opacity', on ? 1 : .6)
         .call(tipify, d => `<b>${st.model} · ${s.lab}</b> t = ${d.t}<br>precision@20 = ${fmt(d.v, 2)} (${L('trung bình 10 seed', '10-seed mean')})`, () => 'Bảng D.1');
       const lastY = lblY.find(o => o.r === r).ly + 14;
-      svg.append('text').attr('x', W - m.r - 2).attr('y', lastY - 6).attr('text-anchor', 'end').attr('font-size', 11.5).attr('fill', INK).attr('font-weight', on ? 700 : 500).text(s.lab);
+      svg.append('text').attr('x', W - m.r + 8).attr('y', lastY - 6).attr('text-anchor', 'start').attr('font-size', 11.5).attr('fill', INK).attr('font-weight', on ? 700 : 500).text(s.lab);
       T.forEach((t, i) => ex.push({ model: st.model, mode: r.mode, t, p20: r.values[i], ci: 'none' }));
     });
     c1.setLabel(L(`Đường precision@20 theo mốc 40–49 của ${st.model}: cố định, D = 0, D = 2`, `precision@20 per step 40–49 for ${st.model}: fixed, D = 0, D = 2`));
@@ -1102,16 +1153,17 @@ function buildG() {
     const costOf = s => { const c = V31.cost_summary.find(x => x.scenario === sc && x.schedule === s && x.r === 10 && x.c === 20); return c ? c.cost.mean : null; };
     ben.replaceChildren(h('h3', {}, L('% lợi ích so với huấn luyện lại mọi mốc, và số lần huấn luyện lại', '% of the every-step retraining benefit, and number of retrains')),
       h('p', { class: 'note' }, L(`Kịch bản ${sc}, XGBoost, 3 seed. Lợi ích = (p@20 lịch − p@20 không huấn luyện lại) / (p@20 mọi mốc − p@20 không huấn luyện lại). Các lịch đạt khoảng 63–75% lợi ích với 2 thay vì 15 lần huấn luyện lại, nhưng chậm ba mốc.`, `Scenario ${sc}, XGBoost, 3 seeds. Benefit = (p@20 schedule − p@20 never) / (p@20 every step − p@20 never). Schedules reach roughly 63–75% of the benefit with 2 instead of 15 retrains, but lag by three steps.`)),
-      ...list.map(o => h('div', { style: 'margin:8px 0' }, h('div', { style: 'display:flex;justify-content:space-between;font-size:.9rem' }, h('b', { style: o.s === sch ? 'color:var(--accent)' : '' }, o.s + (o.s === sch ? ' ◄' : '')), h('span', {}, `≈ ${fmt(o.b * 100, 0)}% (${L('khoảng', 'about')}) · ${fmt(o.n, 0)} ${L('lần', 'retrains')} · p@20 ${fmt(o.p, 3)}${costOf(o.s) != null ? ' · ' + L('chi phí', 'cost') + ' ' + fmt(costOf(o.s), 0) : ''}`)),
+      ...list.map(o => h('div', { style: 'margin:8px 0' }, h('div', { style: 'display:flex;justify-content:space-between;font-size:.9rem' }, h('b', { style: o.s === sch ? 'color:var(--accent)' : '' }, o.s + (o.s === sch ? ' ◄' : '')), h('span', {}, `≈ ${fmt(o.b * 100, 0)}% · ${fmt(o.n, 0)} ${L('lần', 'retrains')} · p@20 ${fmt(o.p, 3)}${costOf(o.s) != null ? ' · ' + L('chi phí', 'cost') + ' ' + fmt(costOf(o.s), 0) : ''}`)),
         h('div', { role: 'progressbar', 'aria-valuenow': Math.round(o.b * 100), 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-label': o.s + ' ' + L('lợi ích', 'benefit'), style: 'height:14px;background:#E2E8F0;border-radius:7px;overflow:hidden' }, h('i', { style: `display:block;height:100%;width:${Math.min(100, o.b * 100)}%;background:${o.s === sch ? '#4F46E5' : '#94A3B8'}` })))),
+      h('details', { class: 'dd' }, h('summary', {}, L('Ghi chú về chi phí và cách tính', 'Notes on cost and calculation')),
       h('p', { class: 'note' }, L('Chi phí = trung bình mỗi mốc 35–49 với r = 10, c = 20 (chi phí mỗi lần huấn luyện lại), cost_summary.csv. Nguồn: performance_summary.csv, retrain_counts.csv, Bảng 20–21 · seed95/none.', 'Cost = mean per step over 35–49 with r = 10, c = 20 (cost per retrain), cost_summary.csv. Source: performance_summary.csv, retrain_counts.csv, Tables 20–21 · seed95/none.')),
       fnote(L('Báo cáo viết “khoảng 75%” cho lịch theo kết quả; tính lại từ performance_summary (3 chữ số) ra khoảng 74%. Web hiển thị giá trị tính lại, không làm tròn lên.', 'The report says “about 75%” for the outcome-triggered schedule; recomputing from performance_summary gives about 74%. The page shows the recomputed value and does not round it up.')),
-      !mode.v31 ? h('p', { class: 'note' }, L('Với chế độ cố định/D = 0/D = 2, báo cáo không nêu số lần huấn luyện lại; các lịch ở trên là XGBoost của v3.1.', 'For the fixed / D = 0 / D = 2 modes the report gives no retrain count; the schedules above are the v3.1 XGBoost runs.')) : null,
+      !mode.v31 ? h('p', { class: 'note' }, L('Với chế độ cố định/D = 0/D = 2, báo cáo không nêu số lần huấn luyện lại; các lịch ở trên là XGBoost của v3.1.', 'For the fixed / D = 0 / D = 2 modes the report gives no retrain count; the schedules above are the v3.1 XGBoost runs.')) : null),
       h('details', { class: 'dd' }, h('summary', {}, L('Mô tả thí nghiệm lịch (Mục 5.7)', 'Schedule experiment description (Section 5.7)')), ...V31.lag_note.paragraphs.map(p => h('p', { class: 'note' }, p)), vnOnly()));
   }
   /* order reversal slope */
   {
-    const W = widthOf(c3.host, 300), H = 300, m = { l: 74, r: 74, t: 28, b: 14 }, svg = mkSvg(c3.host, W, H);
+    const W = widthOf(c3.host, 300), H = chartH(.36, 250, 300), m = { l: 74, r: 74, t: 28, b: 14 }, svg = mkSvg(c3.host, W, H);
     const data = RM.map(mm => ({ m: mm, a: rollRow(mm, 'fixed').p20_43_49.mean, b: rollRow(mm, 'D0').p20_43_49.mean, ca: rollRow(mm, 'fixed').p20_43_49.ci95, cb: rollRow(mm, 'D0').p20_43_49.ci95 }));
     const y = d3.scaleLinear([0, d3.max(data, d => d.b) * 1.05], [H - m.b, m.t]), xa = m.l, xb = W - m.r;
     svg.append('text').attr('x', xa).attr('y', 16).attr('text-anchor', 'middle').attr('font-weight', 700).attr('font-size', 12.5).attr('fill', INK).text(L('cố định', 'fixed'));
@@ -1142,12 +1194,12 @@ function buildH() {
   const c1 = card({ id: 'fig_aml_random_vs_temporal', title: L('PR-AUC: chia ngẫu nhiên (P0) và theo thời gian (P1) trên AMLworld', 'PR-AUC: random (P0) vs temporal (P1) split on AMLworld'), src: 'notebook v3.3 (RQ1 output), Mục 5.10; Bảng 25', ci: ['seed95'] });
   const c2 = card({ id: 'fig_aml_p100', title: L('precision@100: cố định so với huấn luyện lại (XGBoost)', 'precision@100: fixed vs retrained (XGBoost)'), src: 'Bảng 25 (tab:aml), Hình 13; bootstrap theo ngày cho 3 thiết lập XGB', ci: ['seed95', 'boot_ts'] });
   const c3 = card({ id: 'fig_aml_per_day', title: L('precision@100 theo ngày kiểm tra', 'precision@100 per test day'), src: 'Hình 13; notebook v3.3 (3 seed, trung bình)', ci: ['none'] });
-  w.append(h('div', { class: 'cols c2' }, c1.root, c2.root), c3.root, ciLegend(),
-    refBox(L('Mục 5.10; Bảng 25; Hình 13. Bootstrap theo ngày coi các ngày là độc lập; chỉ 8 ngày kiểm tra.', 'Section 5.10; Table 25; Figure 13. The bootstrap treats days as independent; only 8 test days.')));
+  w.append(h('div', { class: 'cols c2 c2w' }, c1.root, c2.root), h('div', { class: 'snap' }, c3.root), notes(ciLegend(),
+    refBox(L('Mục 5.10; Bảng 25; Hình 13. Bootstrap theo ngày coi các ngày là độc lập; chỉ 8 ngày kiểm tra.', 'Section 5.10; Table 25; Figure 13. The bootstrap treats days as independent; only 8 test days.'))));
   sec.append(w);
   /* c1 */
   {
-    const rows = AM.random_vs_temporal.rows, ms = ['LR', 'RF', 'XGB'], W = widthOf(c1.host, 300), H = 300, m = { l: 48, r: 14, t: 24, b: 40 }, svg = mkSvg(c1.host, W, H);
+    const rows = AM.random_vs_temporal.rows, ms = ['LR', 'RF', 'XGB'], W = widthOf(c1.host, 300), H = chartH(.38, 250, 300), m = { l: 48, r: 14, t: 24, b: 40 }, svg = mkSvg(c1.host, W, H);
     const x0 = d3.scaleBand().domain(ms).range([m.l, W - m.r]).padding(.25), x1 = d3.scaleBand().domain(['P0_random', 'P1_temporal']).range([0, x0.bandwidth()]).padding(.1), y = d3.scaleLinear([0, 1], [H - m.b, m.t]);
     svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5)).call(axStyle).call(g => g.selectAll('.tick line').clone().attr('x2', W - m.l - m.r).attr('stroke', GRID));
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x0)).call(axStyle);
@@ -1165,7 +1217,7 @@ function buildH() {
   /* c2 */
   {
     const set = AM.settings.rows.filter(r => /XGB/.test(r.setting)), boots = {}; AM.bootstrap_p100.rows.forEach(b => boots[b.item] = b);
-    const W = widthOf(c2.host, 300), H = 300, m = { l: 48, r: 14, t: 24, b: 56 }, svg = mkSvg(c2.host, W, H);
+    const W = widthOf(c2.host, 300), H = chartH(.38, 250, 300), m = { l: 48, r: 14, t: 24, b: 56 }, svg = mkSvg(c2.host, W, H);
     const x = d3.scaleBand().domain(set.map(s => s.setting)).range([m.l, W - m.r]).padding(.3), y = d3.scaleLinear([.7, 1], [H - m.b, m.t]);
     svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6)).call(axStyle).call(g => g.selectAll('.tick line').clone().attr('x2', W - m.l - m.r).attr('stroke', GRID));
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat(s => s.replace('rolling_XGB_', 'XGB ').replace('fixed_XGB', L('XGB cố định', 'XGB fixed')).replace('D0', 'D=0').replace('D2', 'D=2'))).call(axStyle).selectAll('text').call(wrapText, x.bandwidth());
@@ -1184,7 +1236,7 @@ function buildH() {
   }
   /* c3 */
   {
-    const days = AM.per_day_p100.days, rows = AM.per_day_p100.rows, W = widthOf(c3.host, 300), H = 280, m = { l: 48, r: 14, t: 12, b: 36 }, svg = mkSvg(c3.host, W, H);
+    const days = AM.per_day_p100.days, rows = AM.per_day_p100.rows, W = widthOf(c3.host, 300), H = chartH(.34, 230, 280), m = { l: 48, r: 14, t: 12, b: 36 }, svg = mkSvg(c3.host, W, H);
     const x = d3.scalePoint(days, [m.l, W - m.r]).padding(.3), y = d3.scaleLinear([0, 1.02], [H - m.b, m.t]);
     svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5)).call(axStyle).call(g => g.selectAll('.tick line').clone().attr('x2', W - m.l - m.r).attr('stroke', GRID));
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x)).call(axStyle);
@@ -1244,10 +1296,10 @@ function buildJ() {
   } else if (st.tab === 'card') cols = [['item', L('Mục', 'Item')], ['content', L('Nội dung', 'Content')]];
   else cols = [['section', L('Phần', 'Section')], ['content', L('Nội dung', 'Content')], ['conclusion', L('Kết luận', 'Conclusion')]];
   const sevc = r => r.severity_key === 'high' ? 'sev-Cao' : r.severity_key === 'medium' ? 'sev-Trung' : 'sev-Thap';
-  host.append(h('table', { class: 'dt' }, h('thead', {}, h('tr', {}, cols.map(c => h('th', {}, c[1])))), h('tbody', {}, view.map(r => h('tr', {}, cols.map(c => h('td', { class: c[0] === 'severity' ? sevc(r) : '' }, r[c[0]] == null ? '—' : String(r[c[0]]))))))));
+  host.append(h('table', { class: 'dt' + (cols.length <= 2 ? ' narrow' : '') }, h('thead', {}, h('tr', {}, cols.map(c => h('th', {}, c[1])))), h('tbody', {}, view.map(r => h('tr', {}, cols.map(c => h('td', { class: c[0] === 'severity' ? sevc(r) : '' }, r[c[0]] == null ? '—' : String(r[c[0]]))))))));
   w.append(host, h('div', { class: 'foot' }, h('span', { class: 'srcl' }, h('b', {}, L('Nguồn: ', 'Source: ')), cur[2] + ' · ', ciBadge('none')), h('button', { type: 'button', onclick: () => download('governance_' + st.tab + '.csv', new Blob([csvText(view)], { type: 'text/csv' })) }, 'CSV')),
-    fnote(L('Sổ rủi ro (Bảng 28) trong báo cáo không có cột mức độ; mọi dòng mang mức rỗng. Chỉ nhật ký phát hiện (Bảng 29) có mức Cao/Trung bình/Thấp.', 'The risk register (Table 28) in the report has no severity column; every row has an empty severity. Only the findings log (Table 29) has High/Medium/Low.')),
-    refBox(L('Mục 6 (quản trị); Bảng 27–30.', 'Section 6 (governance); Tables 27–30.')));
+    notes(fnote(L('Sổ rủi ro (Bảng 28) trong báo cáo không có cột mức độ; mọi dòng mang mức rỗng. Chỉ nhật ký phát hiện (Bảng 29) có mức Cao/Trung bình/Thấp.', 'The risk register (Table 28) in the report has no severity column; every row has an empty severity. Only the findings log (Table 29) has High/Medium/Low.')),
+      refBox(L('Mục 6 (quản trị); Bảng 27–30.', 'Section 6 (governance); Tables 27–30.'))));
   sec.append(w);
 }
 
@@ -1263,7 +1315,7 @@ function buildK() {
   const R = MT.reproducibility;
   w.append(h('div', { id: 'k-repro', style: 'scroll-margin-top:110px' }, h('h3', { style: 'margin-top:16px' }, L('Tái lập', 'Reproducibility')),
     h('div', { class: 'cols c2' },
-      h('div', { class: 'card' }, h('h4', {}, L('Phiên bản và hạt giống', 'Versions and seeds')), h('table', { class: 'dt' }, h('tbody', {}, Object.entries(R.libraries).map(([k, v]) => h('tr', {}, h('td', {}, k), h('td', {}, v))), h('tr', {}, h('td', {}, 'seeds'), h('td', {}, `${R.seeds.main.from}–${R.seeds.main.to} (${R.seeds.main.n}); ${R.seeds.extended_analyses}`)), h('tr', {}, h('td', {}, 'k, r'), h('td', {}, `k = ${MT.experiment.k}; r ∈ {${MT.experiment.cost_ratios.join(', ')}}`)))),
+      h('div', { class: 'card' }, h('h4', {}, L('Phiên bản và hạt giống', 'Versions and seeds')), h('div', { class: 'tw' }, h('table', { class: 'dt narrow' }, h('tbody', {}, Object.entries(R.libraries).map(([k, v]) => h('tr', {}, h('td', {}, k), h('td', {}, v))), h('tr', {}, h('td', {}, 'seeds'), h('td', {}, `${R.seeds.main.from}–${R.seeds.main.to} (${R.seeds.main.n}); ${R.seeds.extended_analyses}`)), h('tr', {}, h('td', {}, 'k, r'), h('td', {}, `k = ${MT.experiment.k}; r ∈ {${MT.experiment.cost_ratios.join(', ')}}`))))),
         h('p', { class: 'note' }, L('Nguồn: Phụ lục E (app:repro).', 'Source: Appendix E (app:repro).'))),
       h('div', { class: 'card' }, h('h4', {}, 'Preregistration SHA-256'), h('p', { style: 'word-break:break-all;font-family:monospace;font-size:.85rem' }, R.preregistration_sha256),
         h('p', { class: 'note' }, R.preregistration_sha256_match ? L('Mã băm trong báo cáo trùng với mã băm của tệp preregistration.json.', 'The hash in the report matches the hash of preregistration.json.') : ''),
@@ -1292,34 +1344,71 @@ function buildFooter() {
 
 /* ---------- tour & presentation ---------- */
 const TOUR = [
-  { sec: 'c', tag: 'RQ1', dur: 24, vi: 'Chia ngẫu nhiên cho điểm cao: PR-AUC của Random Forest 0.9835.', en: 'A random split gives a high score: Random Forest PR-AUC 0.9835.',
-    cap: [() => L(`Bước 1/4 · Ảo giác của chia ngẫu nhiên. PR-AUC của Random Forest là ${fmt(RQ.rf_summary.P0.pr_auc.mean, 4)} khi chia ngẫu nhiên, còn ${fmt(RQ.rf_summary.P1.pr_auc.mean, 4)} khi chia theo thời gian (chênh khoảng 0.19; 10/10 seed cùng chiều). Lưu ý: kết quả này không lặp lại trên AMLworld.`, `Step 1/4 · The random-split illusion. Random Forest PR-AUC is ${fmt(RQ.rf_summary.P0.pr_auc.mean, 4)} under a random split and ${fmt(RQ.rf_summary.P1.pr_auc.mean, 4)} under a temporal split (gap about 0.19; 10/10 seeds agree). Note: this does not replicate on AMLworld.`)],
-    act() { S.c.model = 'RF'; S.c.metric = 'pr_auc'; buildC(); } },
-  { sec: 'd', tag: 'RQ1·RQ2', dur: 34, vi: 'Drift Replay qua mốc 43: mô hình sụp, tín hiệu im lặng.', en: 'Drift Replay across step 43: the model collapses, signals stay silent.',
-    cap: [() => L('Bước 2/4 · Drift Replay. Quan sát dòng trạng thái khi chạy qua mốc 43: “Mô hình: SỤP. Tín hiệu báo động: 0/6”. Mốc 45–46 chỉ có 5 và 2 ca nên không xét.', 'Step 2/4 · Drift Replay. Watch the status line as playback crosses step 43: “Model: COLLAPSED. Signals alarming: 0/6”. Steps 45–46 have only 5 and 2 cases and are not scored.')],
-    act() { S.d.t = 38; S.d.proto = 'PV'; S.d.metric = 'p20'; S.d.models = new Set(['LR', 'RF', 'XGB', 'MLP', 'MLPfix']); buildD(); window.__dStart && window.__dStart(); } },
-  { sec: 'e', tag: 'RQ2·RQ5', dur: 26, vi: 'Tín hiệu không nhãn thấy drift vô hại, bỏ lỡ drift có hại.', en: 'Label-free signals see harmless drift and miss harmful drift.',
-    cap: [() => L('Bước 3/4 · Tín hiệu im lặng. TPR = 0 trên cả năm mốc sụt. Trong thí nghiệm tiêm drift, tín hiệu chỉ tăng với drift covariate (vô hại) còn drift concept (có hại) giống mức nền; psi_mean báo động ở mọi loại nên không mang thông tin.', 'Step 3/4 · Silent signals. TPR = 0 on all five collapse steps. In the injected-drift experiment the signals rise only for covariate drift (harmless); concept drift (harmful) looks like the background; psi_mean alarms under every type so it is uninformative.')],
-    act() { S.e.drift = 'concept'; buildE(); } },
-  { sec: 'g', tag: 'RQ4', dur: 30, vi: 'Chỉ huấn luyện lại bằng nhãn mới phục hồi khả năng phát hiện.', en: 'Only retraining with labels restores detection.',
-    cap: [() => L(`Bước 4/4 · Huấn luyện lại. XGBoost sau mốc 43: precision@20 từ ${fmt(rollRow('XGB', 'fixed').p20_43_49.mean, 3)} lên ${fmt(rollRow('XGB', 'D0').p20_43_49.mean, 3)} (D = 0). Lịch theo tín hiệu thu khoảng 63–75% lợi ích với 2 thay vì 15 lần huấn luyện lại, nhưng chậm ba mốc. Đây là kết quả thăm dò.`, `Step 4/4 · Retraining. XGBoost after step 43: precision@20 from ${fmt(rollRow('XGB', 'fixed').p20_43_49.mean, 3)} to ${fmt(rollRow('XGB', 'D0').p20_43_49.mean, 3)} (D = 0). Signal-triggered schedules recover roughly 63–75% of the benefit with 2 instead of 15 retrains, but lag by three steps. This is exploratory.`)],
-    act() { S.g.model = 'XGB'; S.g.mode = 'D0'; buildG(); } }];
+  { tag: 'RQ1', dur: 22, vi: 'Chia ngẫu nhiên cho điểm cao: PR-AUC của Random Forest 0.9835.', en: 'A random split gives a high score: Random Forest PR-AUC 0.9835.',
+    beats: [{
+      sel: '#c', spot: ['#c .cols'],
+      act() { S.c.model = 'RF'; S.c.metric = 'pr_auc'; buildC(); },
+      cap: () => L(`Ảo giác của chia ngẫu nhiên: PR-AUC của Random Forest là ${fmt(RQ.rf_summary.P0.pr_auc.mean, 4)} khi chia ngẫu nhiên, còn ${fmt(RQ.rf_summary.P1.pr_auc.mean, 4)} khi chia theo thời gian (chênh khoảng 0.19; 10/10 seed cùng chiều). Kết quả này không lặp lại trên AMLworld.`, `The random-split illusion: Random Forest PR-AUC is ${fmt(RQ.rf_summary.P0.pr_auc.mean, 4)} under a random split and ${fmt(RQ.rf_summary.P1.pr_auc.mean, 4)} under a temporal split (gap about 0.19; 10/10 seeds agree). This does not replicate on AMLworld.`)
+    }] },
+  { tag: 'RQ1·RQ2', dur: 36, vi: 'Drift Replay qua mốc 43: mô hình sụp, tín hiệu im lặng.', en: 'Drift Replay across step 43: the model collapses, signals stay silent.',
+    beats: [{
+      sel: '#dtop', spot: ['#dstatus', '#dcharts'], w: 1,
+      act() { S.d.t = 43; S.d.proto = 'PV'; S.d.metric = 'p20'; S.d.models = new Set(MODELS); buildD(); },
+      cap: () => L('Drift Replay, thanh trượt đặt ở t = 43: dòng trạng thái ghi “Mô hình: SỤP” và “Tín hiệu báo động: 0/6”. Mô hình sụp nhưng cả sáu tín hiệu không nhãn đều im lặng.', 'Drift Replay with the slider at t = 43: the status line reads “Model: COLLAPSED” and “Signals alarming: 0/6”. The model collapses while all six label-free signals stay silent.')
+    }, {
+      sel: '#dtop', spot: ['#dstatus', '#dcharts'], w: 2,
+      act() { S.d.t = 41; S.d.proto = 'PV'; S.d.metric = 'p20'; buildD(); window.__dStart && window.__dStart(); },
+      cap: () => L('Đang chạy lại từ t = 42: theo dõi dòng trạng thái và các đường precision@20. Mốc 45 và 46 chỉ có 5 và 2 ca bất hợp pháp nên không xét.', 'Replaying from t = 42: watch the status line and the precision@20 lines. Steps 45 and 46 have only 5 and 2 illicit cases and are not scored.')
+    }] },
+  { tag: 'RQ2·RQ5', dur: 28, vi: 'Tín hiệu không nhãn thấy drift vô hại, bỏ lỡ drift có hại.', en: 'Label-free signals see harmless drift and miss harmful drift.',
+    beats: [{
+      sel: '#e1', spot: ['#e1 .cols'], w: 1,
+      act() { S.e.src = 'b10'; S.e.drift = 'concept'; buildE(); },
+      cap: () => L('Tín hiệu im lặng (Bảng 10): TPR = 0 ở cả sáu tín hiệu trên cả năm mốc sụt. Báo động giả xuất hiện ở một số mốc bình thường.', 'Silent signals (Table 10): TPR = 0 for all six signals on all five collapse steps. False alarms appear on some normal steps.')
+    }, {
+      sel: '#e2', spot: ['#e2 .cols'], w: 1,
+      act() { S.e.drift = 'concept'; buildE(); },
+      cap: () => L('Thí nghiệm tiêm drift (đang chọn concept): tín hiệu chỉ tăng với drift covariate (vô hại), còn drift concept (có hại) giống mức nền. psi_mean báo động ở mọi loại nên không mang thông tin.', 'Injected-drift experiment (concept selected): signals rise only for covariate drift (harmless); concept drift (harmful) looks like the background. psi_mean alarms under every type, so it is uninformative.')
+    }] },
+  { tag: 'RQ4', dur: 28, vi: 'Chỉ huấn luyện lại bằng nhãn mới phục hồi khả năng phát hiện.', en: 'Only retraining with labels restores detection.',
+    beats: [{
+      sel: '#g .ctrl', spot: ['#g1'], w: 1,
+      act() { S.g.model = 'XGB'; S.g.mode = 'D0'; S.g.boot = false; buildG(); },
+      cap: () => L(`Huấn luyện lại (thăm dò): XGBoost sau mốc 43 có precision@20 từ ${fmt(rollRow('XGB', 'fixed').p20_43_49.mean, 3)} (cố định) lên ${fmt(rollRow('XGB', 'D0').p20_43_49.mean, 3)} (D = 0).`, `Retraining (exploratory): XGBoost after step 43 goes from precision@20 ${fmt(rollRow('XGB', 'fixed').p20_43_49.mean, 3)} (fixed) to ${fmt(rollRow('XGB', 'D0').p20_43_49.mean, 3)} (D = 0).`)
+    }, {
+      sel: '#g2', spot: ['#g2'], w: 1,
+      act() { },
+      cap: () => L('Các lịch huấn luyện lại theo tín hiệu thu khoảng 63–75% lợi ích với 2 thay vì 15 lần huấn luyện lại, nhưng chậm ba mốc. Đây là kết quả thăm dò.', 'Signal-triggered schedules recover roughly 63–75% of the benefit with 2 instead of 15 retrains, but lag by three steps. This is exploratory.')
+    }] }];
 let tourI = -1, tourT = null, tourTick = null;
 function startTour() { if (S.pres) togglePres(false); tourI = -1; tourGo(0); }
-function tourGo(i) {
+/* bring el's top just under the fixed header; the caption bar is docked at the bottom and the body has matching padding */
+function tourFocus(el) {
+  const hd = $('#topbar').offsetHeight, top = el.getBoundingClientRect().top + scrollY - hd - 6;
+  scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+}
+function tourPad() { const c = $('#tourcap'); document.body.style.setProperty('--capH', (c.offsetHeight + 8) + 'px'); }
+function tourGo(i, b = 0, el0 = 0) {
   clearTimeout(tourT); clearInterval(tourTick); stopPlay();
   $$('.spot').forEach(e => e.classList.remove('spot'));
   if (i < 0) i = 0; if (i >= TOUR.length) return stopTour();
-  tourI = i; const s = TOUR[i], cap = $('#tourcap');
-  s.act(); go(s.sec); $('#' + s.sec).querySelector('.wrap').classList.add('spot');
+  tourI = i; const s = TOUR[i], bt = s.beats[b], cap = $('#tourcap');
+  const tw = s.beats.reduce((a, x) => a + (x.w || 1), 0), bdur = s.dur * (bt.w || 1) / tw;
+  document.body.classList.add('touring');
+  bt.act();
   cap.innerHTML = ''; cap.classList.add('on');
-  const bar = h('i'); let el = 0;
-  cap.append(h('div', { class: 'st' }, `${i + 1}/${TOUR.length} · ${s.tag}`), h('p', {}, s.cap[0]()), h('div', { class: 'bar' }, bar),
-    h('button', { type: 'button', onclick: () => tourGo(i - 1) }, '‹ ' + L('Trước', 'Back')), h('button', { type: 'button', onclick: () => tourGo(i + 1) }, (i === TOUR.length - 1 ? L('Kết thúc', 'Finish') : L('Tiếp', 'Next')) + ' ›'), h('button', { type: 'button', onclick: stopTour }, L('Dừng', 'Stop')));
+  const bar = h('i'); let el = el0;
+  cap.append(h('div', { class: 'bar' }, bar), h('div', { class: 'in' }, h('div', { class: 'tx' }, h('div', { class: 'st' }, `${i + 1}/${TOUR.length} · ${s.tag}`), h('p', {}, bt.cap())),
+    h('div', { class: 'bt' }, h('button', { type: 'button', onclick: () => tourGo(i - 1) }, '‹ ' + L('Trước', 'Back')), h('button', { type: 'button', onclick: () => tourGo(i + 1) }, (i === TOUR.length - 1 ? L('Kết thúc', 'Finish') : L('Tiếp', 'Next')) + ' ›'), h('button', { type: 'button', onclick: stopTour }, L('Dừng', 'Stop')))));
+  tourPad();
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    tourFocus($(bt.sel));
+    (bt.spot || []).forEach(q => { const e = $(q); if (e) e.classList.add('spot'); });
+  }));
   tourTick = setInterval(() => { el += .25; bar.style.width = Math.min(100, el / s.dur * 100) + '%'; }, 250);
-  tourT = setTimeout(() => tourGo(i + 1), s.dur * 1000);
+  tourT = setTimeout(() => b + 1 < s.beats.length ? tourGo(i, b + 1, el0 + bdur) : tourGo(i + 1), bdur * 1000);
 }
-function stopTour() { clearTimeout(tourT); clearInterval(tourTick); tourI = -1; $('#tourcap').classList.remove('on'); $$('.spot').forEach(e => e.classList.remove('spot')); stopPlay(); }
+function stopTour() { clearTimeout(tourT); clearInterval(tourTick); tourI = -1; $('#tourcap').classList.remove('on'); document.body.classList.remove('touring'); $$('.spot').forEach(e => e.classList.remove('spot')); stopPlay(); }
 function togglePres(on) {
   S.pres = on == null ? !S.pres : on;
   document.documentElement.classList.toggle('pres', S.pres); document.body.classList.toggle('pres', S.pres);
@@ -1332,11 +1421,17 @@ document.addEventListener('keydown', e => {
   const tg = e.target, typing = tg && /^(INPUT|SELECT|TEXTAREA)$/.test(tg.tagName);
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if ((e.key === 'p' || e.key === 'P') && !typing) { e.preventDefault(); togglePres(); return; }
+  if (e.key === 'Escape' && tourI >= 0) { stopTour(); return; }
   if (e.key === 'Escape' && S.pres) togglePres(false);
+  if (tourI >= 0 && !typing && tg.tagName !== 'BUTTON') {
+    if (e.key === 'ArrowRight') { e.preventDefault(); tourGo(tourI + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); tourGo(tourI - 1); }
+  }
   if (S.pres && !typing && tg.tagName !== 'BUTTON') {
-    const cur = (() => { let c = 0; SECS.forEach((id, i) => { if (document.getElementById(id).getBoundingClientRect().top < innerHeight * .4) c = i; }); return c; })();
-    if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)) { e.preventDefault(); go(SECS[Math.min(SECS.length - 1, cur + 1)]); }
-    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(SECS[Math.max(0, cur - 1)]); }
+    /* stops: each section top, plus the sub-blocks of the two long sections */
+    const cur = (() => { let c = 0; PSTOPS.forEach((id, i) => { if (document.getElementById(id).getBoundingClientRect().top < 40) c = i; }); return c; })();
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(PSTOPS[Math.min(PSTOPS.length - 1, cur + 1)]); }
+    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(PSTOPS[Math.max(0, cur - 1)]); }
   }
 });
 
@@ -1347,7 +1442,7 @@ function buildAll() {
 }
 let lastW = innerWidth, rzT = null;
 function redraw() { const keep = scrollY; buildA(); buildC(); buildD(); buildE(); buildF(); buildG(); buildH(); scrollTo(0, keep); }
-addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if (Math.abs(innerWidth - lastW) > 40) { lastW = innerWidth; redraw(); } }, 250); });
+addEventListener('resize', () => { if (tourI >= 0) tourPad(); clearTimeout(rzT); rzT = setTimeout(() => { if (Math.abs(innerWidth - lastW) > 40) { lastW = innerWidth; redraw(); } }, 250); });
 if (window.d3) { buildAll(); window.__ready = true; }
 else document.getElementById('main').prepend(h('p', { class: 'wrap' }, 'Không tải được thư viện d3 từ CDN. Hãy kiểm tra kết nối mạng rồi tải lại trang. / Could not load d3 from the CDN; check your connection and reload.'));
 </script>
