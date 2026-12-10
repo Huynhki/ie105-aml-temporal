@@ -1,0 +1,136 @@
+{
+ "src": "Bảng 26 (tab:hypotheses), Bảng 1 (tab:rq)",
+ "ci": "none",
+ "scoreboard": [
+  {
+   "id": "H1",
+   "statement": "chia theo thời gian làm F1 và PR-AUC thấp rõ rệt",
+   "status": "Ủng hộ",
+   "status_key": "supported",
+   "evidence": "RF: PR-AUC 0.9835 → 0.7937 (−0.190 ± 0.002), F1 0.932 → 0.813; cả 10 seed cùng chiều (Wilcoxon p = 0.002); không lặp lại trên bộ dữ liệu tổng hợp AMLworld (Mục 5.10).",
+   "src": "Bảng 26 (tab:hypotheses)",
+   "ci": "none"
+  },
+  {
+   "id": "H2",
+   "statement": "sụt quanh hoặc sau mốc 43; mức sụt khác nhau giữa mô hình",
+   "status": "Ủng hộ phần sụt; phần khác biệt giữa mô hình ủng hộ yếu",
+   "status_key": "partial",
+   "evidence": "Cả năm cấu hình sụp sau mốc 43. Khác biệt giữa mô hình ở xếp hạng nhất quán chiều theo seed, nhưng bootstrap theo mốc chỉ tách được XGBoost thấp hơn MLP/MLPfix (PR-AUC) và thấp hơn LR/MLPfix (precision@20); precision@20 của mọi mô hình tĩnh không tách khỏi ngẫu nhiên.",
+   "src": "Bảng 26 (tab:hypotheses)",
+   "ci": "none"
+  },
+  {
+   "id": "H3",
+   "statement": "tín hiệu giải thích báo trước hoặc bổ sung so với PSI",
+   "status": "Không ủng hộ",
+   "status_key": "unsupported",
+   "evidence": "TPR = 0 trên 5 mốc sụt ở cả sáu tín hiệu và ở cả 9 định nghĩa sự kiện; AUROC từ 0.185 đến 0.537 với khoảng bootstrap rộng; báo động giả ở các mốc 37, 39 và 41; trong drift tiêm, tín hiệu chỉ phát hiện drift covariate vô hại.",
+   "src": "Bảng 26 (tab:hypotheses)",
+   "ci": "none"
+  },
+  {
+   "id": "H4",
+   "statement": "chính sách theo ngân sách rẻ hơn ngưỡng cố định khi có drift",
+   "status": "Không ủng hộ",
+   "status_key": "unsupported",
+   "evidence": "Không chính sách nào thắng nhất quán; phụ thuộc mô hình và r; sau mốc 43 mô hình cây đắt hơn không cảnh báo ở r = 5 và 10 (khoảng bootstrap loại trừ 0); với LR và MLP khoảng bootstrap chứa 0.",
+   "src": "Bảng 26 (tab:hypotheses)",
+   "ci": "none"
+  },
+  {
+   "id": "RQ4 (thăm dò)",
+   "statement": "huấn luyện lại phục hồi xếp hạng",
+   "status": "Quan sát thấy với XGBoost, Random Forest, MLP; không chắc chắn với Logistic Regression",
+   "status_key": "observed",
+   "evidence": "precision@20 sau mốc 43 (D = 0 / D = 2): XGBoost 0.040 → 0.504 / 0.385; Random Forest 0.028 → 0.437 / 0.326; MLP 0.100 → 0.266 / 0.206; khoảng bootstrap của hiệu loại trừ 0, trừ Logistic Regression.",
+   "src": "Bảng 26 (tab:hypotheses)",
+   "ci": "none"
+  },
+  {
+   "id": "RQ5 (thăm dò)",
+   "statement": "drift tập trung ở đâu; tín hiệu không nhãn có thấy drift có hại?",
+   "status": "Ủng hộ một phần cách đọc concept drift",
+   "status_key": "partial",
+   "evidence": "Drift tập trung ở lớp bất hợp pháp (PSI gấp khoảng 3.5 lần đối chứng); mô hình học trên mốc 35–42 đạt PR-AUC 0.382 so với 0.046; trong drift tiêm, tín hiệu không nhãn phát hiện drift covariate (vô hại) nhưng không phát hiện drift concept (có hại). Chưa chứng minh nguyên nhân.",
+   "src": "Bảng 26 (tab:hypotheses)",
+   "ci": "none"
+  }
+ ],
+ "questions": [
+  {
+   "rq": "RQ1",
+   "exploratory": false,
+   "question": "Hiệu năng sụt bao nhiêu khi đánh giá theo thời gian thay vì chia ngẫu nhiên, và sụt ở đâu?",
+   "hypotheses_text": "H1: F1 và PR-AUC của lớp bất hợp pháp dưới chia theo thời gian thấp hơn rõ rệt so với chia ngẫu nhiên.\nH2: hiệu năng sụt quanh hoặc sau mốc 43; mức sụt có thể khác nhau giữa các mô hình (không giả định mô hình nào bền hơn).",
+   "hypotheses": [
+    {
+     "id": "H1",
+     "text": "F1 và PR-AUC của lớp bất hợp pháp dưới chia theo thời gian thấp hơn rõ rệt so với chia ngẫu nhiên."
+    },
+    {
+     "id": "H2",
+     "text": "hiệu năng sụt quanh hoặc sau mốc 43; mức sụt có thể khác nhau giữa các mô hình (không giả định mô hình nào bền hơn)."
+    }
+   ],
+   "src": "Bảng 1 (tab:rq)",
+   "ci": "none"
+  },
+  {
+   "rq": "RQ2",
+   "exploratory": false,
+   "question": "Các tín hiệu drift và độ lệch giải thích có báo trước, hoặc bổ sung thông tin so với PSI, về sự sụt hiệu năng không?",
+   "hypotheses_text": "H3: độ lệch giải thích tăng trước hoặc cùng lúc với sụt hiệu năng và cho thông tin bổ sung so với PSI.",
+   "hypotheses": [
+    {
+     "id": "H3",
+     "text": "độ lệch giải thích tăng trước hoặc cùng lúc với sụt hiệu năng và cho thông tin bổ sung so với PSI."
+    }
+   ],
+   "src": "Bảng 1 (tab:rq)",
+   "ci": "none"
+  },
+  {
+   "rq": "RQ3",
+   "exploratory": false,
+   "question": "Đánh giá theo ngân sách cảnh báo và chi phí cho thấy điều gì mà F1 không cho thấy?",
+   "hypotheses_text": "H4: chính sách theo ngân sách cảnh báo (top-k, hoặc ngưỡng thích ứng) có chi phí thấp hơn ngưỡng cố định khi có drift.",
+   "hypotheses": [
+    {
+     "id": "H4",
+     "text": "chính sách theo ngân sách cảnh báo (top-k, hoặc ngưỡng thích ứng) có chi phí thấp hơn ngưỡng cố định khi có drift."
+    }
+   ],
+   "src": "Bảng 1 (tab:rq)",
+   "ci": "none"
+  },
+  {
+   "rq": "RQ4 (thăm dò)",
+   "exploratory": true,
+   "question": "Huấn luyện lại cuốn chiếu với nhãn trễ có phục hồi khả năng xếp hạng sau mốc 43 không?",
+   "hypotheses_text": "Không đặt giả thuyết trước; câu hỏi nảy sinh từ kết quả RQ1–RQ3.",
+   "hypotheses": [
+    {
+     "id": null,
+     "text": "Không đặt giả thuyết trước; câu hỏi nảy sinh từ kết quả RQ1–RQ3."
+    }
+   ],
+   "src": "Bảng 1 (tab:rq)",
+   "ci": "none"
+  },
+  {
+   "rq": "RQ5 (thăm dò)",
+   "exploratory": true,
+   "question": "Drift tập trung ở lớp nào, và các tín hiệu không nhãn có thấy drift có hại không (kiểm tra bằng drift tiêm có đáp án)?",
+   "hypotheses_text": "Không đặt giả thuyết trước; câu hỏi nảy sinh từ kết quả RQ2 và RQ4.",
+   "hypotheses": [
+    {
+     "id": null,
+     "text": "Không đặt giả thuyết trước; câu hỏi nảy sinh từ kết quả RQ2 và RQ4."
+    }
+   ],
+   "src": "Bảng 1 (tab:rq)",
+   "ci": "none"
+  }
+ ]
+}

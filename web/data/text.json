@@ -1,0 +1,149 @@
+{
+ "src": "Mục 8 (sec:limits), Mục 1.4 (sec:scope), Mục 9 (sec:conclusion), Tóm tắt",
+ "ci": "none",
+ "abstract": {
+  "src": "Tóm tắt",
+  "ci": "none",
+  "paragraphs": [
+   "Các mô hình học máy phát hiện giao dịch rủi ro thường được báo cáo với điểm số cao khi dữ liệu được chia ngẫu nhiên, trong khi hành vi giao dịch thay đổi theo thời gian. Báo cáo này đánh giá năm cấu hình mô hình (Logistic Regression, Random Forest, XGBoost và hai biến thể MLP) trên bộ dữ liệu Elliptic (203,769 giao dịch Bitcoin, 49 mốc thời gian) theo cách đánh giá một kiểm soát phát hiện: chia theo thời gian, báo cáo theo từng mốc, dùng mười seed với khoảng tin cậy 95% theo seed và theo bootstrap theo mốc, chọn ngưỡng trên tập validation theo thời gian, đo drift (PSI, KS trên điểm số, độ lệch giải thích SHAP), so sánh các chính sách cảnh báo theo chi phí và thử huấn luyện lại cuốn chiếu.",
+   "So với chia theo thời gian, chia ngẫu nhiên làm PR-AUC của Random Forest cao hơn 0.190 (± 0.002; từ 0.7937 lên 0.9835; cả mười seed cùng chiều). Sau mốc 43, thời điểm một chợ đen đóng cửa, mọi mô hình tĩnh gần như mất khả năng phát hiện (PR-AUC 0.033–0.057, tỷ lệ nền 0.0253). Khi tính cả phương sai lấy mẫu theo mốc (bootstrap), precision@20 sau mốc 43 của mọi mô hình tĩnh không tách được khỏi mức ngẫu nhiên, và chỉ PR-AUC của hai biến thể MLP vượt tỷ lệ nền. Không tín hiệu nào trong sáu tín hiệu giám sát không cần nhãn báo động ở mốc sụt nào (TPR = 0 trên năm mốc), và bốn trong sáu tín hiệu có báo động giả ở các mốc bình thường. Sau mốc 43, không chính sách cảnh báo nào của mô hình tĩnh rẻ hơn việc không cảnh báo một cách chắc chắn; chỉ Logistic Regression và MLP cho xu hướng rẻ hơn khi chi phí bỏ sót lớn gấp khoảng 20 lần chi phí điều tra, và khoảng bootstrap của các hiệu này đều chứa 0. Ngược lại, khi được huấn luyện lại ở mỗi mốc với nhãn (trễ 0 hoặc 2 mốc), precision@20 sau mốc 43 của XGBoost tăng từ 0.040 lên 0.504 ± 0.013 và 0.385 ± 0.015, của Random Forest từ 0.028 lên 0.437 và 0.326, của MLP từ 0.100 lên 0.266 và 0.206; với Logistic Regression, khoảng bootstrap của hiệu so với mô hình cố định chứa 0. Thứ tự giữa các mô hình đảo ngược: khi huấn luyện lại, hai mô hình cây dẫn đầu. Kết quả gợi ý rằng giám sát dựa trên nhãn kết hợp huấn luyện lại đáng giá hơn giám sát drift không nhãn, với điều kiện nhãn đến đủ nhanh; kết luận này mới được kiểm chứng trên một bộ dữ liệu thật, với ngân sách cảnh báo giả định.",
+   "Các phân tích mở rộng (Mục 5.5–5.10) cho thấy drift tập trung ở lớp bất hợp pháp (PSI của lớp này gấp khoảng 3.5 lần mức ngẫu nhiên của lớp hợp pháp cùng cỡ mẫu) và dữ liệu gần có giá trị hơn dữ liệu nhiều (mô hình học trên mốc 35–42 đạt PR-AUC 0.382 sau mốc 43, so với 0.046 khi học trên mốc 1–34). Trong thí nghiệm tiêm drift có đáp án, các tín hiệu không nhãn phát hiện drift covariate (vô hại) nhưng không phát hiện drift concept (có hại). Huấn luyện lại vẫn hiệu quả khi chỉ còn 20% nhãn bất hợp pháp; cửa sổ trượt tám mốc cho độ chính xác ngang cửa sổ tích lũy; lịch huấn luyện lại theo tín hiệu đạt khoảng 63–75% lợi ích của việc huấn luyện lại ở mọi mốc với hai lần thay vì mười lăm lần, nhưng chậm ba mốc. Autoencoder không giám sát không phát hiện được giao dịch bất hợp pháp. Trên bộ dữ liệu thứ hai (IBM AMLworld, tổng hợp; thăm dò), chia ngẫu nhiên không thổi phồng điểm và hiệu năng không sụt dù PSI cao; huấn luyện lại chỉ cải thiện nhẹ (precision@100 từ 0.876 lên 0.909), nên mức thổi phồng phụ thuộc bộ dữ liệu."
+  ],
+  "keywords": "phòng chống rửa tiền, Elliptic, đánh giá theo thời gian, concept drift, SHAP, ngân sách cảnh báo, huấn luyện lại, quản trị rủi ro mô hình.",
+  "english": "Abstract. Machine-learning detectors of illicit transactions are often reported with high scores under random splits, yet transaction behaviour changes over time. This report evaluates Logistic Regression, Random Forest, XGBoost and two MLP variants on the Elliptic Bitcoin dataset under a temporal protocol with ten seeds, a temporal validation block, input drift (PSI), score drift (KS), explanation shift (SHAP), cost-based alert policies and rolling retraining. A random split inflates the Random Forest PR-AUC by 0.190 (0.9835 vs. 0.7937). After time step 43 all static models collapse (PR-AUC 0.033–0.057 vs. a 0.0253 base rate), and a time-step bootstrap cannot separate their precision@20 from chance. None of six unlabeled monitoring signals flagged any collapsed time step. After step 43, no alert policy of a static model is reliably cheaper than issuing no alerts: only Logistic Regression and MLP tend to be cheaper when a miss costs about 20 times an investigation, and their bootstrap intervals contain zero. By contrast, retraining at every step with labels (lag 0 or 2 steps) restores precision@20 after step 43 for XGBoost (0.040 to 0.504 and 0.385), Random Forest (0.028 to 0.437 and 0.326) and, to a lesser degree, MLP (0.100 to 0.266 and 0.206), but not reliably for Logistic Regression; the ranking of models reverses once they are retrained. Label-conditional analysis and an injected-drift experiment are consistent with concept drift: unlabeled signals detect harmless covariate drift but miss harmful concept drift. An exploratory run on a second, synthetic dataset (IBM AMLworld) shows no random-split inflation and only a modest retraining gain (precision@100 from 0.876 to 0.909), so the inflation finding is dataset-dependent. Findings hold for one real dataset and an assumed alert budget.",
+  "scope_note": "Các kết quả chính (Mục 5.1–5.4) là trung bình mười seed (0–9) kèm khoảng tin cậy 95% theo phân phối t; khoảng này chỉ phản ánh phương sai giữa các seed. Bootstrap theo mốc (Mục 4.7) bổ sung khoảng thứ hai, có tính cả phương sai lấy mẫu của tập kiểm tra. Các phân tích mở rộng (Mục 5.5–5.10) dùng ba hoặc năm seed. Những phần còn để ngỏ được nêu ở Mục 8 và Mục 9."
+ },
+ "contributions": {
+  "src": "Mục 1.4 (sec:scope)",
+  "ci": "none",
+  "items": [
+   {
+    "n": 1,
+    "text": "Một giao thức đánh giá theo thời gian có thể chạy lại trên Elliptic, đối chiếu với chia ngẫu nhiên, dùng mười seed, khoảng tin cậy theo seed và theo bootstrap theo mốc, và báo cáo theo từng mốc."
+   },
+   {
+    "n": 2,
+    "text": "Sáu tín hiệu giám sát không cần nhãn (PSI, KS trên điểm số, ba độ đo giải thích) được đánh giá với cùng một định nghĩa sự kiện sụt và cùng một quy tắc đặt ngưỡng báo động, kể cả khi kết quả là không có tín hiệu."
+   },
+   {
+    "n": 3,
+    "text": "Đánh giá theo ngân sách cảnh báo và theo chi phí, có đối chứng “không cảnh báo” và “cảnh báo ngẫu nhiên”."
+   },
+   {
+    "n": 4,
+    "text": "Một thí nghiệm thăm dò huấn luyện lại cuốn chiếu với độ trễ nhãn, cho cả bốn mô hình."
+   },
+   {
+    "n": 5,
+    "text": "Phân tích drift có điều kiện theo nhãn và thí nghiệm tiêm drift có đáp án để kiểm tra các tín hiệu giám sát."
+   },
+   {
+    "n": 6,
+    "text": "Mô phỏng nhãn thưa và trễ, chi phí huấn luyện lại, lịch huấn luyện lại theo tín hiệu và cửa sổ trượt."
+   },
+   {
+    "n": 7,
+    "text": "Gói quản trị mô hình: model card, sổ rủi ro mô hình, nhật ký phát hiện và báo cáo kiểm định rút gọn."
+   }
+  ],
+  "scope": "Elliptic là bộ dữ liệu chính; IBM AMLworld được dùng ở mức thăm dò (Mục 5.10). Đồ án chỉ dùng các đặc trưng dạng bảng (chưa dùng cấu trúc đồ thị). Ngoài phạm vi: dữ liệu thật của tổ chức, truy vết chủ thể giao dịch, kết luận pháp lý về “tuân thủ AML” của bất kỳ tổ chức nào và triển khai sản xuất. Báo cáo không khẳng định tính mới tuyệt đối; ý tưởng về độ lệch giải thích có nguồn từ tài liệu (Mục 2.4)."
+ },
+ "limits": {
+  "src": "Mục 8 (sec:limits)",
+  "ci": "none",
+  "items": [
+   {
+    "title": "Chỉ đánh giá trên giao dịch có nhãn",
+    "body": "Huấn luyện và chấm điểm chỉ dùng 46,564 giao dịch có nhãn; 157,205 giao dịch chưa có nhãn (khoảng 77% trong 203,769) bị loại. Khi triển khai thật, mô hình phải xếp hạng mọi giao dịch, kể cả những giao dịch chưa biết nhãn, nên tỷ lệ nền, precision@k và chi phí cảnh báo đo được ở đây có thể khác so với triển khai; chiều và độ lớn của sai lệch chưa được ước lượng. Các con số nên được đọc như so sánh tương đối giữa mô hình và giao thức trên cùng tập có nhãn.",
+    "text": "Chỉ đánh giá trên giao dịch có nhãn. Huấn luyện và chấm điểm chỉ dùng 46,564 giao dịch có nhãn; 157,205 giao dịch chưa có nhãn (khoảng 77% trong 203,769) bị loại. Khi triển khai thật, mô hình phải xếp hạng mọi giao dịch, kể cả những giao dịch chưa biết nhãn, nên tỷ lệ nền, precision@k và chi phí cảnh báo đo được ở đây có thể khác so với triển khai; chiều và độ lớn của sai lệch chưa được ước lượng. Các con số nên được đọc như so sánh tương đối giữa mô hình và giao thức trên cùng tập có nhãn."
+   },
+   {
+    "title": "Bootstrap theo mốc coi các mốc là độc lập",
+    "body": ", bỏ qua tương quan theo thời gian, và chỉ có bảy mốc sau mốc 43 nên khoảng rất rộng. Logistic Regression tất định nên khoảng theo seed của nó bằng 0 và không có ý nghĩa.",
+    "text": "Bootstrap theo mốc coi các mốc là độc lập, bỏ qua tương quan theo thời gian, và chỉ có bảy mốc sau mốc 43 nên khoảng rất rộng. Logistic Regression tất định nên khoảng theo seed của nó bằng 0 và không có ý nghĩa."
+   },
+   {
+    "title": "Chưa hiệu chỉnh cho nhiều phép so sánh",
+    "body": "Các giá trị p Wilcoxon và khoảng bootstrap mang tính mô tả (Mục 4.3).",
+    "text": "Chưa hiệu chỉnh cho nhiều phép so sánh. Các giá trị p Wilcoxon và khoảng bootstrap mang tính mô tả (Mục 4.3)."
+   },
+   {
+    "title": "Một bộ dữ liệu thật, một sự kiện drift",
+    "body": "Kết luận về giám sát và về huấn luyện lại không thể khái quát hóa từ một sự kiện đơn lẻ.",
+    "text": "Một bộ dữ liệu thật, một sự kiện drift. Kết luận về giám sát và về huấn luyện lại không thể khái quát hóa từ một sự kiện đơn lẻ."
+   },
+   {
+    "title": "Huấn luyện lại giả định nhãn đầy đủ và đến đúng độ trễ D",
+    "body": "; MLP dùng 30 epoch cố định; thí nghiệm chính chưa tính chi phí huấn luyện lại (Mục 5.7 chỉ mô phỏng với chi phí giả định).",
+    "text": "Huấn luyện lại giả định nhãn đầy đủ và đến đúng độ trễ D; MLP dùng 30 epoch cố định; thí nghiệm chính chưa tính chi phí huấn luyện lại (Mục 5.7 chỉ mô phỏng với chi phí giả định)."
+   },
+   {
+    "title": "Siêu tham số chưa được tinh chỉnh có hệ thống",
+    "body": ", kể cả MLP; kết luận về MLP nhạy với seed và cửa sổ huấn luyện.",
+    "text": "Siêu tham số chưa được tinh chỉnh có hệ thống, kể cả MLP; kết luận về MLP nhạy với seed và cửa sổ huấn luyện."
+   },
+   {
+    "title": "Định nghĩa sự kiện sụt được chọn sau khi đã xem kết quả của lần phân tích sơ bộ",
+    "body": "; chỉ có 13 mốc hợp lệ cho đánh giá tín hiệu. Cấu hình của các phân tích mở rộng được cố định trước khi chạy bằng tệp và mã băm do tác giả tự tạo, không có dấu thời gian độc lập.",
+    "text": "Định nghĩa sự kiện sụt được chọn sau khi đã xem kết quả của lần phân tích sơ bộ; chỉ có 13 mốc hợp lệ cho đánh giá tín hiệu. Cấu hình của các phân tích mở rộng được cố định trước khi chạy bằng tệp và mã băm do tác giả tự tạo, không có dấu thời gian độc lập."
+   },
+   {
+    "title": "Phép đo giải thích đơn giản",
+    "body": "(thống kê tóm tắt trên mẫu SHAP nhỏ, một mô hình), không có bộ phát hiện như Mougan và cộng sự (2025); PSI có thể bị thổi phồng bởi cách chia bin trên đặc trưng lệch hoặc rời rạc.",
+    "text": "Phép đo giải thích đơn giản (thống kê tóm tắt trên mẫu SHAP nhỏ, một mô hình), không có bộ phát hiện như Mougan và cộng sự (2025); PSI có thể bị thổi phồng bởi cách chia bin trên đặc trưng lệch hoặc rời rạc."
+   },
+   {
+    "title": "k và r là giả định minh họa",
+    "body": ", chưa phản ánh một tổ chức cụ thể.",
+    "text": "k và r là giả định minh họa, chưa phản ánh một tổ chức cụ thể."
+   },
+   {
+    "title": "Chưa dùng cấu trúc đồ thị",
+    "body": "Không thể kết luận gì về GCN hay các mô hình đồ thị.",
+    "text": "Chưa dùng cấu trúc đồ thị. Không thể kết luận gì về GCN hay các mô hình đồ thị."
+   },
+   {
+    "title": "Các phân tích mở rộng chỉ dùng ba hoặc năm seed",
+    "body": ", nên khoảng theo seed rộng; mô phỏng nhãn thưa đơn giản (loại ngẫu nhiên nhãn bất hợp pháp, trong khi thực tế nhãn thưa và lệch).",
+    "text": "Các phân tích mở rộng chỉ dùng ba hoặc năm seed, nên khoảng theo seed rộng; mô phỏng nhãn thưa đơn giản (loại ngẫu nhiên nhãn bất hợp pháp, trong khi thực tế nhãn thưa và lệch)."
+   },
+   {
+    "title": "Drift tiêm là nhân tạo",
+    "body": ": thiết kế (20 đặc trưng, hệ số 1.0, T₀ = 36) chọn tùy ý và chưa quét cường độ.",
+    "text": "Drift tiêm là nhân tạo: thiết kế (20 đặc trưng, hệ số 1.0, T₀ = 36) chọn tùy ý và chưa quét cường độ."
+   },
+   {
+    "title": "Bộ dữ liệu thứ hai chỉ là thăm dò",
+    "body": "(dữ liệu tổng hợp; lấy mẫu 10% giao dịch hợp pháp; chỉ 20 bước liên tục với tám bước kiểm tra; ba seed); autoencoder chỉ thử một kiến trúc; không có GCN.",
+    "text": "Bộ dữ liệu thứ hai chỉ là thăm dò (dữ liệu tổng hợp; lấy mẫu 10% giao dịch hợp pháp; chỉ 20 bước liên tục với tám bước kiểm tra; ba seed); autoencoder chỉ thử một kiến trúc; không có GCN."
+   },
+   {
+    "title": "Các nguồn preprint",
+    "body": "(Maganti, 2026; Bhatt và Sharma, 2026) chưa qua bình duyệt theo hiểu biết của tác giả.",
+    "text": "Các nguồn preprint (Maganti, 2026; Bhatt và Sharma, 2026) chưa qua bình duyệt theo hiểu biết của tác giả."
+   }
+  ]
+ },
+ "conclusion": {
+  "src": "Mục 9 (sec:conclusion)",
+  "ci": "none",
+  "paragraphs": [
+   "Trên Elliptic, đánh giá theo thời gian thay đổi hẳn bức tranh so với chia ngẫu nhiên: PR-AUC của Random Forest giảm 0.190 (0.9835 xuống 0.7937; mười seed) và mọi mô hình tĩnh gần như mất khả năng phát hiện sau mốc 43; khi bootstrap theo mốc, precision@20 của chúng không tách khỏi ngẫu nhiên. Không tín hiệu nào trong sáu tín hiệu giám sát không cần nhãn (PSI, KS, ba độ đo giải thích) báo động ở mốc sụt nào. Sau mốc 43, không chính sách nào của mô hình tĩnh rẻ hơn không cảnh báo một cách chắc chắn; chỉ Logistic Regression và MLP cho xu hướng rẻ hơn khi chi phí bỏ sót gấp khoảng 20 lần chi phí điều tra (khoảng bootstrap chứa 0). Huấn luyện lại với nhãn phục hồi mạnh khả năng xếp hạng của XGBoost (precision@20 từ 0.040 lên 0.385–0.504) và Random Forest (từ 0.028 lên 0.326–0.437), phục hồi vừa phải ở MLP (0.206–0.266) và không chắc chắn ở Logistic Regression; thứ tự giữa các mô hình đảo ngược so với khi cố định. Phân tích có điều kiện theo nhãn và thí nghiệm tiêm drift cùng chiều với cách đọc concept drift: drift tập trung ở lớp bất hợp pháp, dữ liệu gần có giá trị hơn dữ liệu nhiều, và các tín hiệu không nhãn phát hiện drift vô hại nhưng bỏ lỡ drift có hại. Huấn luyện lại vẫn hiệu quả khi chỉ còn 20% nhãn bất hợp pháp, và lịch theo tín hiệu thu khoảng 63–75% lợi ích với hai lần huấn luyện lại thay vì mười lăm, nhưng chậm ba mốc. Các kết luận này hợp lệ cho một bộ dữ liệu, một sự kiện drift và ngân sách cảnh báo giả định; bộ dữ liệu thứ hai (tổng hợp) chỉ cho kết quả thăm dò và không lặp lại mức thổi phồng của Elliptic."
+  ],
+  "future_work": [
+   "Thêm một bộ dữ liệu AML thật thứ hai, nếu tiếp cận được.",
+   "Chấm điểm cả giao dịch chưa có nhãn để ước lượng tỷ lệ nền và số cảnh báo khi triển khai.",
+   "Mô hình hóa nhãn thưa và lệch thực tế hơn (nhãn chỉ đến từ các cảnh báo đã điều tra) và độ trễ nhãn thay đổi theo thời gian.",
+   "Bootstrap có xét tương quan theo thời gian (block bootstrap); hiệu chỉnh cho nhiều phép so sánh; thêm seed cho các phân tích mở rộng.",
+   "Quét cường độ và số đặc trưng của drift tiêm; thử drift tiêm trên bộ dữ liệu thứ hai."
+  ]
+ },
+ "discussion_titles": [
+  "Năm điều bảng số cho thấy.",
+  "Độ chắc chắn của các kết luận.",
+  "Về nguyên nhân (được ủng hộ một phần, chưa chứng minh).",
+  "Khi nào đáng huấn luyện lại.",
+  "Hàm ý cho tuân thủ và quản trị.",
+  "Cái giá của lựa chọn mô hình."
+ ]
+}

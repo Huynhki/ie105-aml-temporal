@@ -1,0 +1,225 @@
+{
+ "src": "IE105_BaoCao_HuynhTanKiet_24520900.tex (trang bìa, app:repro) + results/preregistration.json",
+ "ci": "none",
+ "title": "PHÁT HIỆN GIAO DỊCH RỦI RO (AML) BẰNG HỌC MÁY: ĐỘ BỀN THEO THỜI GIAN, KHẢ NĂNG GIẢI THÍCH VÀ GIÁM SÁT RỦI RO MÔ HÌNH",
+ "title_display": "Phát hiện giao dịch rủi ro (AML) bằng học máy: độ bền theo thời gian, khả năng giải thích và giám sát rủi ro mô hình",
+ "subtitle": "Nghiên cứu trường hợp trên bộ dữ liệu Elliptic (giao dịch Bitcoin)",
+ "author": "Huỳnh Tấn Kiệt",
+ "mssv": "24520900",
+ "advisor": "PGS.TS Nguyễn Tấn Cầm",
+ "class": "IE105.R11.CNVN",
+ "course": "Nhập môn bảo đảm và an ninh thông tin (IE105)",
+ "university": "Trường Đại học Công nghệ Thông tin, ĐHQG-HCM",
+ "date": "Thành phố Hồ Chí Minh, tháng 12 năm 2026",
+ "repo_url": "https://github.com/Huynhki/ie105-aml-temporal",
+ "license": "MIT",
+ "dataset": {
+  "name": "Elliptic Data Set",
+  "n_transactions": 203769,
+  "n_timesteps": 49,
+  "src": "Tóm tắt"
+ },
+ "reproducibility": {
+  "src": "Phụ lục E (app:repro)",
+  "libraries": {
+   "scikit-learn": "1.6.1",
+   "xgboost": "3.4.1",
+   "shap": "0.54.1",
+   "torch": "2.11.0 (CPU)",
+   "pandas": "2.3.3",
+   "numpy": "2.1.3"
+  },
+  "seeds": {
+   "main": {
+    "n": 10,
+    "from": 0,
+    "to": 9
+   },
+   "extended_analyses": "ba hoặc năm seed (v3.0: 5; v3.1, v3.2, v3.3: 3)",
+   "bootstrap_seeds": {
+    "pk_ap": 20261120,
+    "aml": 20261122
+   }
+  },
+  "preregistration_sha256": "c595b3982ae81e2e81b0692b855038aa2a3eedb224b8494634d5b29b26e6f183",
+  "preregistration_sha256_file": "c595b3982ae81e2e81b0692b855038aa2a3eedb224b8494634d5b29b26e6f183",
+  "preregistration_sha256_match": true,
+  "items": [
+   "Phiên bản thư viện: scikit-learn 1.6.1; xgboost 3.4.1; shap 0.54.1; torch 2.11.0 (CPU); pandas 2.3.3; numpy 2.1.3. Các phiên bản scikit-learn, xgboost, pandas và numpy được in lại trong output của notebook AMLworld.",
+   "Cấu hình Elliptic: 10 seed (0–9); k = 20; huấn luyện PV 1–29, validation 30–34, kiểm tra 35–49; mẫu SHAP 1,500 (tham chiếu) và 400 (mỗi mốc); huấn luyện lại cuốn chiếu D ∈ {0, 2} với 10 seed (0–9) cho cả bốn mô hình; bootstrap theo mốc: 2,000 lần cho precision@20, 500 lần cho PR-AUC (hạt giống 20261120); r ∈ {5, 10, 20}; C2: độ trễ nhãn 1 mốc, cửa sổ 3 mốc; sự kiện sụt: F1 của mốc < 0.5 × F1 validation và ít nhất 10 ca bất hợp pháp.",
+   "Mã nguồn (thực nghiệm chính): notebook Kaggle ie105_v2_2_full.ipynb (thực nghiệm chính) và ie105_v2_3_rolling_models.ipynb (huấn luyện lại bốn mô hình); chạy bằng Run All, sinh các thư mục reports_* gồm bảng CSV và hình và gói reports_*_bundle.zip.",
+   "Mã nguồn (phân tích mở rộng): ie105_v3_0_drift_bootstrap.ipynb (5 seed), ie105_v3_1_labels_cost_triggers.ipynb (3 seed; bản đã sửa lỗi bootstrap không ghép cặp của phiên bản đầu, xem F14), ie105_v3_2_injected_drift_autoencoder.ipynb (3 seed) và ie105-v3-3c.ipynb (3 seed).",
+   "AMLworld (notebook v3.3c): tệp HI-Small_Trans.csv (Kaggle, ealtman2019/ ibm-transactions- for-anti-money- laundering-aml); bước 12 giờ; giữ 20 bước liên tục 0–19 (bỏ đuôi từ bước 20: dưới 1,000 giao dịch hợp pháp hoặc tỷ lệ bất hợp pháp trên 0.2); giữ 10% giao dịch hợp pháp (hạt giống 0); huấn luyện 0–9, validation 10–11, kiểm tra 12–19; k ∈ {20, 100, 500}, k chính = 100; D ∈ {0, 2}; bootstrap 2,000 lần theo bước và seed (hạt giống 20261122); thời gian chạy đo được khoảng 17 phút (Kaggle, CPU). Hai phiên bản trước của notebook này dùng thiết lập dữ liệu khác (không lọc đuôi; lọc theo khối lượng làm trục thời gian có khoảng trống) và không còn được dùng trong báo cáo (F12).",
+   "Cố định cấu hình trước khi chạy (notebook v3.0): tệp preregistration.json có mã băm SHA-256 c595b3982ae81e2e81b0692b855038aa2a3eedb224b8494634d5b29b26e6f183. Tệp config.yaml trong kho mã nguồn là một tệp khác, có mã băm khác. Định nghĩa sự kiện sụt 0.5 và tối thiểu 10 ca ban đầu được chọn sau khi đã xem kết quả của lần phân tích sơ bộ.",
+   "Dữ liệu: Elliptic Data Set trên Kaggle (Elliptic, n.d.); không đưa dữ liệu thô vào kho mã nguồn.",
+   "Kho mã nguồn: https://github.com/Huynhki/ie105-aml-temporal. Giấy phép mã nguồn: MIT."
+  ],
+  "notebooks": [
+   "ie105_v2_2_full.ipynb",
+   "ie105_v2_3_rolling_models.ipynb",
+   "ie105_v3_0_drift_bootstrap.ipynb",
+   "ie105_v3_1_labels_cost_triggers.ipynb",
+   "ie105_v3_2_injected_drift_autoencoder.ipynb",
+   "ie105-v3-3c.ipynb"
+  ]
+ },
+ "preregistration": {
+  "alarm_rule": "alarm if signal > max(signal over validation timesteps 30-34)",
+  "bootstrap": "resample timesteps and seeds with replacement; 95% percentile interval",
+  "cost_ratios": [
+   5,
+   10,
+   20
+  ],
+  "event_definition": {
+   "frac": 0.5,
+   "metric": "F1 of XGBoost at validation-chosen threshold",
+   "min_illicit": 10,
+   "unit": "timestep"
+  },
+  "k": 20,
+  "models": [
+   "LR",
+   "RF",
+   "XGB",
+   "MLPfix"
+  ],
+  "note": "event definition 0.5/10 was first chosen after seeing MVP-lite results (post hoc)",
+  "primary_outcomes": [
+   "TPR and FPR of each signal",
+   "post-event F1 and cost with 95% bootstrap CI",
+   "label-conditional drift: illicit vs licit mean PSI, leave-timestep-out PR-AUC"
+  ],
+  "protocol": "PV: train 1-29, val 30-34, test 35-49",
+  "sensitivity_grid": {
+   "frac": [
+    0.3,
+    0.5,
+    0.7
+   ],
+   "min_illicit": [
+    5,
+    10,
+    20
+   ]
+  },
+  "signals": [
+   "psi_mean",
+   "psi_n_gt_025",
+   "ks_score",
+   "shap_1mSpearman",
+   "shap_cosine",
+   "shap_1mJaccard"
+  ]
+ },
+ "experiment": {
+  "k": 20,
+  "cost_ratios": [
+   5,
+   10,
+   20
+  ],
+  "models": [
+   "LR",
+   "RF",
+   "XGB",
+   "MLPfix"
+  ],
+  "signals": [
+   "psi_mean",
+   "psi_n_gt_025",
+   "ks_score",
+   "shap_1mSpearman",
+   "shap_cosine",
+   "shap_1mJaccard"
+  ],
+  "protocol": "PV: train 1-29, val 30-34, test 35-49",
+  "alarm_rule": "alarm if signal > max(signal over validation timesteps 30-34)"
+ },
+ "mougan2025": "Mougan, C., Broelemann, K., Masip, D., Kasneci, G., Thiropanis, T., & Staab, S. (2025). Explanation shift: How did the distribution shift impact the model? Transactions on Machine Learning Research. arXiv:2303.08081.",
+ "refs": {
+  "sec:intro": "1",
+  "tab:rq": "1",
+  "sec:scope": "1.4",
+  "sec:lit": "2",
+  "sec:lit-xai": "2.4",
+  "sec:data": "3",
+  "tab:elliptic": "2",
+  "tab:periods": "3",
+  "sec:method": "4",
+  "sec:protocols": "4.1",
+  "tab:models": "4",
+  "sec:metrics": "4.3",
+  "sec:signals": "4.4",
+  "sec:policies": "4.5",
+  "sec:bootstrap": "4.7",
+  "sec:results": "5",
+  "sec:rq1": "5.1",
+  "tab:p0p1": "5",
+  "fig:p0p1": "1",
+  "tab:p1": "6",
+  "tab:pv": "7",
+  "fig:pvstep": "2",
+  "tab:boot43": "8",
+  "tab:pairs43": "9",
+  "fig:patk": "3",
+  "fig:boot43": "4",
+  "sec:rq2": "5.2",
+  "tab:signals": "10",
+  "fig:signals": "5",
+  "sec:rq3": "5.3",
+  "tab:cost43": "11",
+  "fig:cost": "6",
+  "tab:costvsc0": "12",
+  "sec:rq4": "5.4",
+  "tab:rolling": "13",
+  "fig:rollstep": "7",
+  "tab:rollboot": "14",
+  "fig:rollboot": "8",
+  "tab:rollpairs": "15",
+  "sec:labelcond": "5.5",
+  "tab:labelcond": "16",
+  "fig:labelcond": "9",
+  "sec:bootext": "5.6",
+  "tab:bootf1": "17",
+  "tab:bootcost": "18",
+  "tab:bootsignals": "19",
+  "fig:bootf1cost": "10",
+  "sec:schedules": "5.7",
+  "tab:schedules": "20",
+  "tab:schedcost": "21",
+  "fig:schedules": "11",
+  "sec:injected": "5.8",
+  "tab:injperf": "22",
+  "tab:injtpr": "23",
+  "fig:injected": "12",
+  "sec:ae": "5.9",
+  "tab:ae": "24",
+  "sec:amlworld": "5.10",
+  "tab:aml": "25",
+  "fig:aml": "13",
+  "tab:hypotheses": "26",
+  "sec:governance": "6",
+  "tab:modelcard": "27",
+  "tab:riskreg": "28",
+  "tab:findings": "29",
+  "tab:validation": "30",
+  "sec:discussion": "7",
+  "sec:limits": "8",
+  "sec:conclusion": "9",
+  "app:rfstep": "A",
+  "tab:A1": "A.1",
+  "app:psi": "B",
+  "tab:B1": "B.1",
+  "app:policies": "C",
+  "tab:C1": "C.1",
+  "tab:C2": "C.2",
+  "app:rolling": "D",
+  "tab:D1": "D.1",
+  "tab:D2": "D.2",
+  "app:repro": "E",
+  "app:schedcost": "F",
+  "tab:F1": "F.1",
+  "tab:F2": "F.2"
+ }
+}

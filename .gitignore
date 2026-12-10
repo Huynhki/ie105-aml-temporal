@@ -6,3 +6,4 @@ elliptic_txs_*.csv
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
+!web/data/

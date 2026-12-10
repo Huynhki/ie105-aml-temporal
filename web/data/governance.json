@@ -1,0 +1,333 @@
+{
+ "src": "Bảng 27–30",
+ "ci": "none",
+ "model_card": {
+  "table": "Bảng 27",
+  "src": "Bảng 27 (tab:modelcard)",
+  "ci": "none",
+  "rows": [
+   {
+    "item": "Mô hình",
+    "content": "XGBClassifier, cấu hình ở Bảng 4; huấn luyện trên mốc 1–29; ngưỡng chọn trên validation 30–34 (trung bình theo seed 0.460); mười seed."
+   },
+   {
+    "item": "Mục đích",
+    "content": "Minh họa việc đánh giá theo thời gian cho một kiểm soát phát hiện giao dịch bất hợp pháp trên dữ liệu công khai, phục vụ học tập (IE105)."
+   },
+   {
+    "item": "Ngoài phạm vi",
+    "content": "Quyết định về cá nhân hay tổ chức; kết luận pháp lý về tuân thủ AML; triển khai sản xuất."
+   },
+   {
+    "item": "Dữ liệu",
+    "content": "Elliptic Data Set; giao dịch có nhãn; 165 đặc trưng; kiểm tra ở mốc 35–49."
+   },
+   {
+    "item": "Hiệu năng giai đoạn 35–42",
+    "content": "F1 0.873 ± 0.008; recall 0.868 ± 0.002; PR-AUC 0.915 ± 0.001; precision@20 1.000 (tỷ lệ nền 0.0916)."
+   },
+   {
+    "item": "Hiệu năng giai đoạn 43–49",
+    "content": "F1 0.025 ± 0.003; recall 0.022 ± 0.003; PR-AUC 0.033 ± 0.002; precision@20 0.040 ± 0.003 (tỷ lệ nền 0.0253)."
+   },
+   {
+    "item": "Hạn chế đã biết",
+    "content": "Sụp hiệu năng sau mốc 43 khi mô hình không được huấn luyện lại; một bộ dữ liệu với một sự kiện drift; chỉ đánh giá trên giao dịch có nhãn; k, r là giả định; khoảng tin cậy theo seed không tính phương sai lấy mẫu theo mốc, và khoảng bootstrap cho thấy precision@20 sau mốc 43 không tách khỏi ngẫu nhiên."
+   },
+   {
+    "item": "Giám sát đề xuất",
+    "content": "Dùng hiệu năng theo nhãn trễ (precision@k, recall) làm tín hiệu chính, vì PSI, KS và độ lệch giải thích không báo động ở mốc sụt nào (Mục 5.2). Cần quy trình huấn luyện lại có nhãn: huấn luyện lại phục hồi precision@20 sau mốc 43 của XGBoost lên 0.385–0.504 (Mục 5.4; Random Forest và MLP phục hồi ít hơn, Logistic Regression không chắc chắn). Ngưỡng cảnh báo cần hiệu chỉnh lại theo thời gian vì ngưỡng chọn trên validation chuyển giai đoạn kém (Mục 5.3). Lịch huấn luyện lại theo kết quả có nhãn thu khoảng 75% lợi ích của huấn luyện lại ở mọi mốc nhưng chậm ba mốc; cửa sổ trượt tám mốc đủ dùng (Mục 5.7)."
+   },
+   {
+    "item": "Nhật ký thay đổi",
+    "content": "2026-11-20: phân tích sơ bộ đầu tiên. 2026-11-25: mở rộng lên mười seed, validation theo thời gian, tín hiệu giám sát, chính sách cảnh báo, bootstrap theo mốc, huấn luyện lại cho bốn mô hình. 2026-12-02: bổ sung drift có điều kiện theo nhãn, bootstrap mở rộng, nhãn thưa và lịch huấn luyện lại, drift tiêm, autoencoder. Tháng 12/2026: chạy lại AMLworld với đoạn thời gian liên tục; hoàn thiện báo cáo (phiên bản v3). Người thực hiện: Huỳnh Tấn Kiệt."
+   }
+  ]
+ },
+ "risk_register": {
+  "table": "Bảng 28",
+  "src": "Bảng 28 (tab:riskreg)",
+  "ci": "none",
+  "note": "Bảng sổ rủi ro không có cột mức độ.",
+  "rows": [
+   {
+    "id": "MR1",
+    "risk": "Rò rỉ thời gian",
+    "evidence": "Chia ngẫu nhiên đưa PR-AUC của RF từ 0.7937 lên 0.9835 (+0.190 ± 0.002; 10/10 seed)",
+    "control": "Chia theo mốc; scaler chỉ fit trên tập huấn luyện; F1 của P1 cùng bậc với Weber và cộng sự (2019)",
+    "gap": "Chưa có kiểm thử rò rỉ độc lập",
+    "severity": null
+   },
+   {
+    "id": "MR2",
+    "risk": "Drift và mô hình cũ",
+    "evidence": "F1 XGB 0.873 → 0.025; precision@20 1.000 → 0.040; huấn luyện lại phục hồi XGBoost lên 0.385–0.504",
+    "control": "Báo cáo theo mốc; thí nghiệm huấn luyện lại",
+    "gap": "Chưa có quy trình huấn luyện lại vận hành; thí nghiệm giả định nhãn đầy đủ",
+    "severity": null
+   },
+   {
+    "id": "MR3",
+    "risk": "Ngưỡng và chính sách cảnh báo",
+    "evidence": "Ngưỡng chọn trên validation chuyển kém: LR C0 phát khoảng 237 cảnh báo/mốc sau mốc 43, chi phí 368.3 so với 241.4 khi không cảnh báo (r = 10)",
+    "control": "Ngưỡng PV; so sánh top-k và ngưỡng thích ứng",
+    "gap": "Không chính sách nào thắng nhất quán; chưa hiệu chỉnh xác suất",
+    "severity": null
+   },
+   {
+    "id": "MR4",
+    "risk": "Giám sát không nhãn thất bại",
+    "evidence": "TPR = 0 trên 5 mốc sụt ở cả sáu tín hiệu và ở cả 9 định nghĩa sự kiện; báo động giả ở mốc 37, 39 và 41; drift tiêm: chỉ phát hiện drift covariate",
+    "control": "Đo theo mốc với ngưỡng lấy từ validation; bootstrap; độ nhạy",
+    "gap": "Cần giám sát dựa trên kết quả có nhãn",
+    "severity": null
+   },
+   {
+    "id": "MR5",
+    "risk": "Chi phí cảnh báo",
+    "evidence": "Sau mốc 43, precision@20 chỉ 0.028–0.121 và khoảng bootstrap của mọi mô hình chứa tỷ lệ nền; cảnh báo chỉ có lợi khi precision > 1/r; mô hình cây không rẻ hơn không cảnh báo",
+    "control": "precision@k, chi phí với r = 5, 10, 20",
+    "gap": "k và r là giả định",
+    "severity": null
+   },
+   {
+    "id": "MR6",
+    "risk": "Phụ thuộc một bộ dữ liệu",
+    "evidence": "Elliptic chỉ có một sự kiện drift lớn (mốc 43); trên AMLworld (tổng hợp) không thấy thổi phồng và không sụt",
+    "control": "Ghi vào hạn chế",
+    "gap": "AMLworld chỉ là thăm dò (dữ liệu tổng hợp; tám bước kiểm tra)",
+    "severity": null
+   },
+   {
+    "id": "MR7",
+    "risk": "Không tái lập",
+    "evidence": "Mười seed cho thí nghiệm chính; phiên bản thư viện; CSV và hình xuất kèm",
+    "control": "Notebook chạy một lượt; seed cố định; cấu hình cố định trước khi chạy (preregistration.json)",
+    "gap": "Kho mã nguồn: https://github.com/Huynhki/ie105-aml-temporal",
+    "severity": null
+   },
+   {
+    "id": "MR8",
+    "risk": "Đạo đức và riêng tư",
+    "evidence": "—",
+    "control": "Chỉ dùng dữ liệu công khai; không truy vết chủ thể",
+    "gap": "—",
+    "severity": null
+   },
+   {
+    "id": "MR9",
+    "risk": "Độ nhạy của MLP",
+    "evidence": "Khoảng tin cậy rộng (precision@20 giai đoạn 35–42 ở PV: 0.547 ± 0.110); best_epoch 2–21; F1 tổng 0.664 (huấn luyện đến mốc 34) so với 0.515–0.535 (đến mốc 29)",
+    "control": "Báo cáo khoảng tin cậy; biến thể MLPfix",
+    "gap": "Chưa tinh chỉnh siêu tham số có hệ thống",
+    "severity": null
+   },
+   {
+    "id": "MR10",
+    "risk": "Độ trễ và sẵn có của nhãn",
+    "evidence": "Mỗi hai mốc trễ nhãn làm precision@20 sau mốc 43 giảm khoảng 0.06–0.12 tùy mô hình (XGBoost 0.504 → 0.385)",
+    "control": "Thử D = 0 và D = 2",
+    "gap": "Giả định nhãn đầy đủ; chưa mô hình hóa độ trễ thật",
+    "severity": null
+   },
+   {
+    "id": "MR11",
+    "risk": "Concept drift không bị tín hiệu không nhãn phát hiện",
+    "evidence": "Drift tiêm concept: TPR của sáu tín hiệu bằng mức nền trong khi precision@20 sụt 0.581; Elliptic: TPR = 0",
+    "control": "Giám sát theo kết quả có nhãn; huấn luyện lại",
+    "gap": "Cần nhãn đến đủ nhanh; mỗi hai mốc trễ làm precision@20 giảm 0.06–0.12",
+    "severity": null
+   },
+   {
+    "id": "MR12",
+    "risk": "Chi phí và lịch huấn luyện lại",
+    "evidence": "Huấn luyện lại ở mọi mốc đắt khi c = 100 (286.5 so với 256.4 của never); lịch theo tín hiệu kích hoạt muộn ba mốc; cửa sổ trượt tám mốc cho độ chính xác ngang cửa sổ tích lũy",
+    "control": "So sánh năm lịch và hai kiểu cửa sổ",
+    "gap": "c, r là giả định; nhãn thưa mô phỏng đơn giản",
+    "severity": null
+   },
+   {
+    "id": "MR13",
+    "risk": "Đánh giá chỉ trên giao dịch có nhãn",
+    "evidence": "Chỉ 46,564 trong 203,769 giao dịch có nhãn; 157,205 giao dịch chưa có nhãn (khoảng 77%) bị loại khỏi huấn luyện và chấm điểm",
+    "control": "Nêu rõ trong phạm vi và hạn chế; mọi so sánh dùng cùng tập có nhãn",
+    "gap": "Chưa ước lượng tỷ lệ nền, precision@k và số cảnh báo khi chấm điểm toàn bộ giao dịch",
+    "severity": null
+   }
+  ]
+ },
+ "findings": {
+  "table": "Bảng 29",
+  "src": "Bảng 29 (tab:findings)",
+  "ci": "none",
+  "rows": [
+   {
+    "id": "F1",
+    "finding": "Mô hình tĩnh gần như mất khả năng phát hiện sau mốc 43",
+    "severity": "Cao",
+    "severity_key": "high",
+    "status": "Mở (giảm một phần)",
+    "action": "Không dùng F1 tổng để biện minh; thiết lập huấn luyện lại có nhãn (hiệu quả với mô hình cây, ít với Logistic Regression)"
+   },
+   {
+    "id": "F2",
+    "finding": "Số seed: đã chạy mười seed cho các thí nghiệm chính (Wilcoxon có thể đạt p = 0.002)",
+    "severity": "Thấp",
+    "severity_key": "low",
+    "status": "Đóng",
+    "action": null
+   },
+   {
+    "id": "F3",
+    "finding": "Ngưỡng chọn trên validation chuyển kém sang giai đoạn sau",
+    "severity": "Trung bình",
+    "severity_key": "medium",
+    "status": "Mở",
+    "action": "Hiệu chỉnh ngưỡng định kỳ bằng nhãn gần nhất; thử hiệu chỉnh xác suất"
+   },
+   {
+    "id": "F4",
+    "finding": "MLP: dừng sớm hay cửa sổ huấn luyện gây giảm hiệu năng ở PV",
+    "severity": "Thấp",
+    "severity_key": "low",
+    "status": "Đóng",
+    "action": "Đã kiểm tra bằng MLPfix: nguyên nhân chủ yếu là cửa sổ huấn luyện"
+   },
+   {
+    "id": "F5",
+    "finding": "Tín hiệu không nhãn (PSI, KS, SHAP) không báo động ở mốc sụt nào; drift tiêm: chỉ phát hiện drift covariate vô hại",
+    "severity": "Trung bình",
+    "severity_key": "medium",
+    "status": "Mở",
+    "action": "Giám sát theo kết quả có nhãn; thử tín hiệu có điều kiện theo nhãn"
+   },
+   {
+    "id": "F6",
+    "finding": "k và tỷ lệ chi phí r là giả định minh họa",
+    "severity": "Thấp",
+    "severity_key": "low",
+    "status": "Mở",
+    "action": "Quét thêm k, r và nêu rõ giả định chi phí thực"
+   },
+   {
+    "id": "F7",
+    "finding": "Chỉ một bộ dữ liệu thật với một sự kiện drift",
+    "severity": "Trung bình",
+    "severity_key": "medium",
+    "status": "Mở một phần",
+    "action": "Đã thử drift tiêm và AMLworld (thăm dò); cần một bộ dữ liệu thật thứ hai"
+   },
+   {
+    "id": "F8",
+    "finding": "Định nghĩa sự kiện sụt được chọn sau khi xem kết quả phân tích sơ bộ",
+    "severity": "Thấp",
+    "severity_key": "low",
+    "status": "Đóng một phần",
+    "action": "Đã cố định cấu hình trước khi chạy (preregistration.json, SHA-256) cho các phân tích mới; lưới 3 × 3 cho thấy kết quả không phụ thuộc định nghĩa; cần cố định cấu hình trước khi chạy cho bộ dữ liệu mới"
+   },
+   {
+    "id": "F9",
+    "finding": "Huấn luyện lại: nhãn thưa mô phỏng đơn giản (loại ngẫu nhiên nhãn bất hợp pháp); chi phí huấn luyện lại là giả định",
+    "severity": "Trung bình",
+    "severity_key": "medium",
+    "status": "Đóng một phần",
+    "action": "Mô hình hóa nhãn lệch và độ trễ thay đổi theo thời gian"
+   },
+   {
+    "id": "F10",
+    "finding": "Bootstrap theo mốc coi các mốc là độc lập (bỏ qua tương quan theo thời gian)",
+    "severity": "Thấp",
+    "severity_key": "low",
+    "status": "Mở một phần",
+    "action": "Dùng block bootstrap"
+   },
+   {
+    "id": "F11",
+    "finding": "Sau bootstrap, precision@20 sau mốc 43 của mọi mô hình tĩnh không tách khỏi ngẫu nhiên",
+    "severity": "Trung bình",
+    "severity_key": "medium",
+    "status": "Mở",
+    "action": "Cần thêm dữ liệu (bộ dữ liệu thứ hai hoặc thí nghiệm tiêm drift) để có nhiều mốc sau sự kiện"
+   },
+   {
+    "id": "F12",
+    "finding": "AMLworld: nếu giữ cả phần đuôi, giai đoạn kiểm tra gần như chỉ còn giao dịch bất hợp pháp (tỷ lệ nền 0.93); một bộ lọc theo khối lượng làm trục thời gian có khoảng trống",
+    "severity": "Trung bình",
+    "severity_key": "medium",
+    "status": "Đóng",
+    "action": "Chỉ giữ đoạn đầu liên tục 20 bước (0–19) trước phần đuôi (Mục 5.10)"
+   },
+   {
+    "id": "F13",
+    "finding": "Drift tiêm là nhân tạo; ba seed; thiết kế (20 đặc trưng, hệ số 1.0, T₀ = 36) chọn tùy ý",
+    "severity": "Thấp",
+    "severity_key": "low",
+    "status": "Mở",
+    "action": "Quét cường độ và số đặc trưng; thêm seed"
+   },
+   {
+    "id": "F14",
+    "finding": "Phiên bản đầu của mã phân tích nhãn thưa và lịch huấn luyện lại có lỗi bootstrap (bốc riêng cho từng lịch, hiệu không ghép cặp)",
+    "severity": "Thấp",
+    "severity_key": "low",
+    "status": "Đóng",
+    "action": "Đã sửa; mọi khoảng trong báo cáo lấy từ bản đã sửa"
+   },
+   {
+    "id": "F15",
+    "finding": "Đánh giá chỉ trên giao dịch có nhãn (khoảng 23% tổng số); tỷ lệ nền, precision@k và chi phí cảnh báo có thể khác khi triển khai",
+    "severity": "Trung bình",
+    "severity_key": "medium",
+    "status": "Mở",
+    "action": "Chấm điểm cả giao dịch chưa có nhãn và báo cáo số cảnh báo rơi vào nhóm này; phân tích độ nhạy theo giả định về tỷ lệ bất hợp pháp trong nhóm chưa có nhãn"
+   }
+  ]
+ },
+ "validation": {
+  "table": "Bảng 30",
+  "src": "Bảng 30 (tab:validation)",
+  "ci": "none",
+  "rows": [
+   {
+    "section": "1. Phạm vi và mục đích",
+    "content": "Kiểm soát phát hiện giao dịch bất hợp pháp trên dữ liệu công khai, phục vụ học tập; ngoài phạm vi: quyết định về cá nhân, triển khai (Bảng 27).",
+    "conclusion": "Đạt"
+   },
+   {
+    "section": "2. Thiết kế khái niệm và lựa chọn mô hình",
+    "content": "Năm cấu hình mô hình và một autoencoder; cấu hình đặt trước; giả định về nhãn, k và r được nêu rõ. Siêu tham số chưa được tinh chỉnh có hệ thống.",
+    "conclusion": "Đạt có điều kiện"
+   },
+   {
+    "section": "3. Dữ liệu và rò rỉ",
+    "content": "Chia theo mốc; scaler chỉ fit trên tập huấn luyện; ngưỡng chỉ chọn trên validation; đặc trưng không có cạnh xuyên mốc. Chỉ đánh giá trên giao dịch có nhãn (MR13). Chưa có kiểm thử rò rỉ độc lập (MR1).",
+    "conclusion": "Đạt có điều kiện"
+   },
+   {
+    "section": "4. Triển khai và tái lập",
+    "content": "Seed cố định, phiên bản thư viện, notebook và CSV xuất kèm, kho mã nguồn: https://github.com/Huynhki/ie105-aml-temporal. Thời gian chạy ghi là ước tính, trừ chỗ đã đo.",
+    "conclusion": "Đạt có điều kiện"
+   },
+   {
+    "section": "5. Phân tích kết quả",
+    "content": "Báo cáo theo giai đoạn và theo mốc, mười seed, bootstrap theo mốc, đối chứng ngẫu nhiên và không cảnh báo (Mục 5). Mô hình tĩnh không đạt sau mốc 43: precision@20 không tách khỏi ngẫu nhiên (Mục 5.1) và không rẻ hơn không cảnh báo ở r = 5 và 10 (Mục 5.6).",
+    "conclusion": "Không đạt sau mốc 43"
+   },
+   {
+    "section": "6. Giám sát liên tục",
+    "content": "PSI, KS và độ lệch giải thích không báo động ở mốc sụt nào (Mục 5.2, 5.6); trong drift tiêm, chúng chỉ phát hiện drift vô hại (Mục 5.8). Đề xuất giám sát theo kết quả có nhãn và huấn luyện lại (Mục 5.4, 5.7).",
+    "conclusion": "Chưa đạt"
+   },
+   {
+    "section": "7. Nhật ký vấn đề",
+    "content": "Bảng 29 (F1–F15), trạng thái và hành động đề xuất.",
+    "conclusion": "Đạt"
+   },
+   {
+    "section": "8. Kết luận và điều kiện sử dụng",
+    "content": "Không dùng mô hình tĩnh cho quyết định thật. Nếu dùng, cần: huấn luyện lại có nhãn trễ không quá hai mốc (mô hình cây phục hồi tốt, Logistic Regression không chắc chắn), cửa sổ gần (trượt tám mốc là đủ), báo cáo theo giai đoạn, ngưỡng hiệu chỉnh định kỳ, và so chi phí cảnh báo với 1/r. Mức rủi ro mô hình tổng thể: cao nếu mô hình tĩnh, vừa nếu có huấn luyện lại với nhãn đủ nhanh.",
+    "conclusion": "Chỉ dùng cho học tập"
+   }
+  ]
+ }
+}

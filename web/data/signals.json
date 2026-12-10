@@ -1,0 +1,834 @@
+{
+ "src": "results/reports_v2/detection.csv; Bảng 10, 16, 19, 22, 23, 24",
+ "ci": "seed95",
+ "detection_10seeds": {
+  "table": "Bảng 10",
+  "ci": "seed95",
+  "rows": [
+   {
+    "signal": "psi_mean",
+    "auroc": {
+     "mean": 0.475,
+     "sd": 0,
+     "ci95": 0,
+     "n": 10
+    },
+    "tpr": {
+     "mean": 0,
+     "sd": 0,
+     "ci95": 0,
+     "n": 10
+    },
+    "fpr": {
+     "mean": 0.375,
+     "sd": 0,
+     "ci95": 0,
+     "n": 10
+    },
+    "n_alarm": {
+     "mean": 4,
+     "sd": 0,
+     "ci95": 0,
+     "n": 10
+    },
+    "first_alarm_median": 37,
+    "first_event": 43,
+    "n_seeds": 10,
+    "src": "results/reports_v2/detection.csv; Bảng 10 (tab:signals)",
+    "ci": "seed95"
+   },
+   {
+    "signal": "psi_n_gt_025",
+    "auroc": {
+     "mean": 0.5375,
+     "sd": 0,
+     "ci95": 0,
+     "n": 10
+    },
+    "tpr": {
+     "mean": 0,
+     "sd": 0,
+     "ci95": 0,
+     "n": 10
+    },
+    "fpr": {
+     "mean": 0.125,
+     "sd": 0,
+     "ci95": 0,
+     "n": 10
+    },
+    "n_alarm": {
+     "mean": 2,
+     "sd": 0,
+     "ci95": 0,
+     "n": 10
+    },
+    "first_alarm_median": 37,
+    "first_event": 43,
+    "n_seeds": 10,
+    "src": "results/reports_v2/detection.csv; Bảng 10 (tab:signals)",
+    "ci": "seed95"
+   },
+   {
+    "signal": "ks_score",
+    "auroc": {
+     "mean": 0.2275,
+     "sd": 0.044799,
+     "ci95": 0.032047,
+     "n": 10
+    },
+    "tpr": {
+     "mean": 0,
+     "sd": 0,
+     "ci95": 0,
+     "n": 10
+    },
+    "fpr": {
+     "mean": 0.0125,
+     "sd": 0.039528,
+     "ci95": 0.028277,
+     "n": 10
+    },
+    "n_alarm": {
+     "mean": 0.1,
+     "sd": 0.316228,
+     "ci95": 0.226216,
+     "n": 10
+    },
+    "first_alarm_median": 37,
+    "first_event": 43,
+    "n_seeds": 10,
+    "src": "results/reports_v2/detection.csv; Bảng 10 (tab:signals)",
+    "ci": "seed95"
+   },
+   {
+    "signal": "shap_1mSpearman",
+    "auroc": {
+     "mean": 0.2275,
+     "sd": 0.130942,
+     "ci95": 0.09367,
+     "n": 10
+    },
+    "tpr": {
+     "mean": 0,
+     "sd": 0,
+     "ci95": 0,
+     "n": 10
+    },
+    "fpr": {
+     "mean": 0.0875,
+     "sd": 0.156458,
+     "ci95": 0.111923,
+     "n": 10
+    },
+    "n_alarm": {
+     "mean": 0.9,
+     "sd": 1.66333,
+     "ci95": 1.189875,
+     "n": 10
+    },
+    "first_alarm_median": 37,
+    "first_event": 43,
+    "n_seeds": 10,
+    "src": "results/reports_v2/detection.csv; Bảng 10 (tab:signals)",
+    "ci": "seed95"
+   },
+   {
+    "signal": "shap_cosine",
+    "auroc": {
+     "mean": 0.185,
+     "sd": 0.054263,
+     "ci95": 0.038817,
+     "n": 10
+    },
+    "tpr": {
+     "mean": 0,
+     "sd": 0,
+     "ci95": 0,
+     "n": 10
+    },
+    "fpr": {
+     "mean": 0.1125,
+     "sd": 0.092233,
+     "ci95": 0.06598,
+     "n": 10
+    },
+    "n_alarm": {
+     "mean": 1,
+     "sd": 0.942809,
+     "ci95": 0.674445,
+     "n": 10
+    },
+    "first_alarm_median": 39,
+    "first_event": 43,
+    "n_seeds": 10,
+    "src": "results/reports_v2/detection.csv; Bảng 10 (tab:signals)",
+    "ci": "seed95"
+   },
+   {
+    "signal": "shap_1mJaccard",
+    "auroc": {
+     "mean": 0.5,
+     "sd": 0.129502,
+     "ci95": 0.09264,
+     "n": 10
+    },
+    "tpr": {
+     "mean": 0,
+     "sd": 0,
+     "ci95": 0,
+     "n": 10
+    },
+    "fpr": {
+     "mean": 0,
+     "sd": 0,
+     "ci95": 0,
+     "n": 10
+    },
+    "n_alarm": {
+     "mean": 0,
+     "sd": 0,
+     "ci95": 0,
+     "n": 10
+    },
+    "first_alarm_median": null,
+    "first_event": 43,
+    "n_seeds": 10,
+    "src": "results/reports_v2/detection.csv; Bảng 10 (tab:signals)",
+    "ci": "seed95"
+   }
+  ]
+ },
+ "tex_signals": {
+  "label": "tab:signals",
+  "number": "10",
+  "caption": "Sáu tín hiệu giám sát không nhãn so với sự kiện sụt (XGBoost, PV; 13 mốc hợp lệ: 8 bình thường, 5 sụt)",
+  "captionRaw": "Sáu tín hiệu giám sát không nhãn so với sự kiện sụt (XGBoost, PV; 13 mốc hợp lệ: 8 bình thường, 5 sụt)",
+  "header": [
+   "Tín hiệu",
+   "AUROC",
+   "TPR",
+   "FPR",
+   "Số mốc báo động",
+   "Báo động đầu tiên (trung vị)",
+   "Sự kiện đầu tiên"
+  ],
+  "rows": [
+   [
+    "psi_mean",
+    "0.475",
+    "0.000",
+    "0.375",
+    "4.0",
+    "37",
+    "43"
+   ],
+   [
+    "psi_n_gt_025",
+    "0.537",
+    "0.000",
+    "0.125",
+    "2.0",
+    "37",
+    "43"
+   ],
+   [
+    "ks_score",
+    "0.228 ± 0.032",
+    "0.000",
+    "0.013 ± 0.028",
+    "0.1 ± 0.2",
+    "37",
+    "43"
+   ],
+   [
+    "shap_1mSpearman",
+    "0.228 ± 0.094",
+    "0.000",
+    "0.087 ± 0.112",
+    "0.9 ± 1.2",
+    "37",
+    "43"
+   ],
+   [
+    "shap_cosine",
+    "0.185 ± 0.039",
+    "0.000",
+    "0.113 ± 0.066",
+    "1.0 ± 0.7",
+    "39",
+    "43"
+   ],
+   [
+    "shap_1mJaccard",
+    "0.500 ± 0.093",
+    "0.000",
+    "0.000",
+    "0.0",
+    "không có",
+    "43"
+   ]
+  ],
+  "src": "Bảng 10 (tab:signals)",
+  "ci": "seed95"
+ },
+ "bootstrap_5seeds": {
+  "table": "Bảng 19",
+  "ci": "boot_ts",
+  "src": "Bảng 19 (tab:bootsignals)",
+  "rows": [
+   {
+    "signal": "psi_mean",
+    "auroc": {
+     "value": 0.475,
+     "lo": 0.143,
+     "hi": 0.833,
+     "excludes_zero": true
+    },
+    "tpr": {
+     "value": 0,
+     "lo": 0,
+     "hi": 0,
+     "excludes_zero": false
+    },
+    "fpr": {
+     "value": 0.375,
+     "lo": 0,
+     "hi": 0.714,
+     "excludes_zero": false
+    }
+   },
+   {
+    "signal": "psi_n_gt_025",
+    "auroc": {
+     "value": 0.538,
+     "lo": 0.19,
+     "hi": 0.867,
+     "excludes_zero": true
+    },
+    "tpr": {
+     "value": 0,
+     "lo": 0,
+     "hi": 0,
+     "excludes_zero": false
+    },
+    "fpr": {
+     "value": 0.125,
+     "lo": 0,
+     "hi": 0.429,
+     "excludes_zero": false
+    }
+   },
+   {
+    "signal": "ks_score",
+    "auroc": {
+     "value": 0.215,
+     "lo": 0,
+     "hi": 0.6,
+     "excludes_zero": false
+    },
+    "tpr": {
+     "value": 0,
+     "lo": 0,
+     "hi": 0,
+     "excludes_zero": false
+    },
+    "fpr": {
+     "value": 0,
+     "lo": 0,
+     "hi": 0,
+     "excludes_zero": false
+    }
+   },
+   {
+    "signal": "shap_1mSpearman",
+    "auroc": {
+     "value": 0.3,
+     "lo": 0.056,
+     "hi": 0.596,
+     "excludes_zero": true
+    },
+    "tpr": {
+     "value": 0,
+     "lo": 0,
+     "hi": 0,
+     "excludes_zero": false
+    },
+    "fpr": {
+     "value": 0.075,
+     "lo": 0,
+     "hi": 0.267,
+     "excludes_zero": false
+    }
+   },
+   {
+    "signal": "shap_cosine",
+    "auroc": {
+     "value": 0.185,
+     "lo": 0,
+     "hi": 0.482,
+     "excludes_zero": false
+    },
+    "tpr": {
+     "value": 0,
+     "lo": 0,
+     "hi": 0,
+     "excludes_zero": false
+    },
+    "fpr": {
+     "value": 0.15,
+     "lo": 0,
+     "hi": 0.429,
+     "excludes_zero": false
+    }
+   },
+   {
+    "signal": "shap_1mJaccard",
+    "auroc": {
+     "value": 0.495,
+     "lo": 0.275,
+     "hi": 0.697,
+     "excludes_zero": true
+    },
+    "tpr": {
+     "value": 0,
+     "lo": 0,
+     "hi": 0,
+     "excludes_zero": false
+    },
+    "fpr": {
+     "value": 0,
+     "lo": 0,
+     "hi": 0,
+     "excludes_zero": false
+    }
+   }
+  ],
+  "note": "FPR > 0: 4/6 tín hiệu ở Bảng 19 (5 seed, bootstrap); 5/6 ở Bảng 10 (10 seed, trung bình theo seed; ks_score FPR 0.013). Báo cáo không ghi \"4/6\" ở đâu; lưu cả hai nguồn."
+ },
+ "injected_performance": {
+  "label": "tab:injperf",
+  "number": "22",
+  "caption": "XGBoost cố định: precision@20 và F1 trước/sau T₀ = 36 theo loại drift, và precision@20 sau T₀ khi huấn luyện lại (D = 2); trung bình ± khoảng tin cậy 95% theo seed",
+  "captionRaw": "XGBoost cố định: precision@20 và F1 trước/sau $T_0 = 36$ theo loại drift, và precision@20 sau $T_0$ khi huấn luyện lại ($D$ = 2); trung bình ± khoảng tin cậy 95\\% theo seed",
+  "header": [
+   "Drift",
+   "precision@20 trước",
+   "precision@20 sau",
+   "Mức sụt",
+   "F1 sau",
+   "precision@20 sau, huấn luyện lại"
+  ],
+  "rows": [
+   [
+    "none",
+    "0.983",
+    "0.995 ± 0.010",
+    "−0.012",
+    "0.825 ± 0.068",
+    "1.000"
+   ],
+   [
+    "covariate",
+    "0.983",
+    "0.998 ± 0.010",
+    "−0.014",
+    "0.616 ± 0.401",
+    "1.000"
+   ],
+   [
+    "concept",
+    "0.983",
+    "0.402 ± 0.271",
+    "0.581 ± 0.271",
+    "0.103 ± 0.266",
+    "0.738 ± 0.084"
+   ],
+   [
+    "prior",
+    "0.983",
+    "0.790 ± 0.057",
+    "0.193 ± 0.057",
+    "0.709 ± 0.186",
+    "0.817 ± 0.062"
+   ]
+  ],
+  "src": "Bảng 22 (tab:injperf)",
+  "ci": "seed95",
+  "parsed": [
+   {
+    "drift": "none",
+    "p20_before": 0.983,
+    "p20_after": {
+     "mean": 0.995,
+     "ci95": 0.01
+    },
+    "drop": {
+     "mean": -0.012,
+     "ci95": null
+    },
+    "f1_after": {
+     "mean": 0.825,
+     "ci95": 0.068
+    },
+    "p20_after_retrained": {
+     "mean": 1,
+     "ci95": null
+    }
+   },
+   {
+    "drift": "covariate",
+    "p20_before": 0.983,
+    "p20_after": {
+     "mean": 0.998,
+     "ci95": 0.01
+    },
+    "drop": {
+     "mean": -0.014,
+     "ci95": null
+    },
+    "f1_after": {
+     "mean": 0.616,
+     "ci95": 0.401
+    },
+    "p20_after_retrained": {
+     "mean": 1,
+     "ci95": null
+    }
+   },
+   {
+    "drift": "concept",
+    "p20_before": 0.983,
+    "p20_after": {
+     "mean": 0.402,
+     "ci95": 0.271
+    },
+    "drop": {
+     "mean": 0.581,
+     "ci95": 0.271
+    },
+    "f1_after": {
+     "mean": 0.103,
+     "ci95": 0.266
+    },
+    "p20_after_retrained": {
+     "mean": 0.738,
+     "ci95": 0.084
+    }
+   },
+   {
+    "drift": "prior",
+    "p20_before": 0.983,
+    "p20_after": {
+     "mean": 0.79,
+     "ci95": 0.057
+    },
+    "drop": {
+     "mean": 0.193,
+     "ci95": 0.057
+    },
+    "f1_after": {
+     "mean": 0.709,
+     "ci95": 0.186
+    },
+    "p20_after_retrained": {
+     "mean": 0.817,
+     "ci95": 0.062
+    }
+   }
+  ]
+ },
+ "injected_tpr": {
+  "label": "tab:injtpr",
+  "number": "23",
+  "caption": "TPR của sáu tín hiệu không nhãn theo loại drift (tỷ lệ mốc từ T₀ có báo động); cột “none” cũng là mức báo động nền, và cột cuối là FPR (mốc trước T₀)",
+  "captionRaw": "TPR của sáu tín hiệu không nhãn theo loại drift (tỷ lệ mốc từ $T_0$ có báo động); cột ``none'' cũng là mức báo động nền, và cột cuối là FPR (mốc trước $T_0$)",
+  "header": [
+   "Tín hiệu",
+   "none",
+   "covariate",
+   "concept",
+   "prior",
+   "FPR"
+  ],
+  "rows": [
+   [
+    "psi_mean",
+    "1.00",
+    "1.00",
+    "1.00",
+    "1.00",
+    "0.50"
+   ],
+   [
+    "psi_n_gt_025",
+    "0.29",
+    "0.71",
+    "0.29",
+    "0.43",
+    "0.17"
+   ],
+   [
+    "ks_score",
+    "0.00",
+    "0.05",
+    "0.00",
+    "0.10",
+    "0.00"
+   ],
+   [
+    "shap_1mSpearman",
+    "0.38",
+    "1.00",
+    "0.38",
+    "0.57",
+    "0.33"
+   ],
+   [
+    "shap_cosine",
+    "0.00",
+    "0.19",
+    "0.00",
+    "0.00",
+    "0.17"
+   ],
+   [
+    "shap_1mJaccard",
+    "0.05",
+    "0.19",
+    "0.10",
+    "0.05",
+    "0.06"
+   ]
+  ],
+  "src": "Bảng 23 (tab:injtpr)",
+  "ci": "none",
+  "note": "Tỷ lệ mốc từ T0 có báo động; cột none là mức báo động nền.",
+  "parsed": [
+   {
+    "signal": "psi_mean",
+    "none": 1,
+    "covariate": 1,
+    "concept": 1,
+    "prior": 1,
+    "fpr": 0.5
+   },
+   {
+    "signal": "psi_n_gt_025",
+    "none": 0.29,
+    "covariate": 0.71,
+    "concept": 0.29,
+    "prior": 0.43,
+    "fpr": 0.17
+   },
+   {
+    "signal": "ks_score",
+    "none": 0,
+    "covariate": 0.05,
+    "concept": 0,
+    "prior": 0.1,
+    "fpr": 0
+   },
+   {
+    "signal": "shap_1mSpearman",
+    "none": 0.38,
+    "covariate": 1,
+    "concept": 0.38,
+    "prior": 0.57,
+    "fpr": 0.33
+   },
+   {
+    "signal": "shap_cosine",
+    "none": 0,
+    "covariate": 0.19,
+    "concept": 0,
+    "prior": 0,
+    "fpr": 0.17
+   },
+   {
+    "signal": "shap_1mJaccard",
+    "none": 0.05,
+    "covariate": 0.19,
+    "concept": 0.1,
+    "prior": 0.05,
+    "fpr": 0.06
+   }
+  ]
+ },
+ "autoencoder": {
+  "label": "tab:ae",
+  "number": "24",
+  "caption": "Autoencoder không giám sát và XGBoost cố định trên Elliptic (trung bình ± khoảng tin cậy 95% theo seed; tỷ lệ nền 0.0916 ở 35–42 và 0.0253 ở 43–49)",
+  "captionRaw": "Autoencoder không giám sát và XGBoost cố định trên Elliptic (trung bình ± khoảng tin cậy 95\\% theo seed; tỷ lệ nền 0.0916 ở 35--42 và 0.0253 ở 43--49)",
+  "header": [
+   "Phương pháp",
+   "precision@20, 35–42",
+   "PR-AUC, 35–42",
+   "precision@20, 43–49",
+   "PR-AUC, 43–49"
+  ],
+  "rows": [
+   [
+    "AE cố định",
+    "0.067 ± 0.045",
+    "0.059 ± 0.001",
+    "0.007 ± 0.000",
+    "0.022 ± 0.001"
+   ],
+   [
+    "AE huấn luyện lại, D = 0",
+    "0.100 ± 0.041",
+    "0.059 ± 0.001",
+    "0.014 ± 0.012",
+    "0.021 ± 0.001"
+   ],
+   [
+    "AE huấn luyện lại, D = 2",
+    "0.073 ± 0.009",
+    "0.057 ± 0.001",
+    "0.014 ± 0.012",
+    "0.020 ± 0.001"
+   ],
+   [
+    "XGBoost cố định (đối chiếu)",
+    "1.000",
+    "0.915 ± 0.003",
+    "0.040 ± 0.010",
+    "0.032 ± 0.005"
+   ]
+  ],
+  "src": "Bảng 24 (tab:ae)",
+  "ci": "seed95",
+  "parsed": [
+   {
+    "method": "AE cố định",
+    "p20_35_42": {
+     "mean": 0.067,
+     "ci95": 0.045
+    },
+    "prauc_35_42": {
+     "mean": 0.059,
+     "ci95": 0.001
+    },
+    "p20_43_49": {
+     "mean": 0.007,
+     "ci95": 0
+    },
+    "prauc_43_49": {
+     "mean": 0.022,
+     "ci95": 0.001
+    }
+   },
+   {
+    "method": "AE huấn luyện lại, D = 0",
+    "p20_35_42": {
+     "mean": 0.1,
+     "ci95": 0.041
+    },
+    "prauc_35_42": {
+     "mean": 0.059,
+     "ci95": 0.001
+    },
+    "p20_43_49": {
+     "mean": 0.014,
+     "ci95": 0.012
+    },
+    "prauc_43_49": {
+     "mean": 0.021,
+     "ci95": 0.001
+    }
+   },
+   {
+    "method": "AE huấn luyện lại, D = 2",
+    "p20_35_42": {
+     "mean": 0.073,
+     "ci95": 0.009
+    },
+    "prauc_35_42": {
+     "mean": 0.057,
+     "ci95": 0.001
+    },
+    "p20_43_49": {
+     "mean": 0.014,
+     "ci95": 0.012
+    },
+    "prauc_43_49": {
+     "mean": 0.02,
+     "ci95": 0.001
+    }
+   },
+   {
+    "method": "XGBoost cố định (đối chiếu)",
+    "p20_35_42": {
+     "mean": 1,
+     "ci95": null
+    },
+    "prauc_35_42": {
+     "mean": 0.915,
+     "ci95": 0.003
+    },
+    "p20_43_49": {
+     "mean": 0.04,
+     "ci95": 0.01
+    },
+    "prauc_43_49": {
+     "mean": 0.032,
+     "ci95": 0.005
+    }
+   }
+  ]
+ },
+ "label_conditional": {
+  "label": "tab:labelcond",
+  "number": "16",
+  "caption": "Phân tích drift có điều kiện theo nhãn (mốc 35–42 so với 43–49)",
+  "captionRaw": "Phân tích drift có điều kiện theo nhãn (mốc 35--42 so với 43--49)",
+  "header": [
+   "Phép đo",
+   "Kết quả",
+   "Cách đọc"
+  ],
+  "rows": [
+   [
+    "PSI trung bình (5 bin), giao dịch bất hợp pháp",
+    "1.425 (trung vị 0.607; 70.9% đặc trưng có PSI > 0.25; KS trung bình 0.414)",
+    "Đặc trưng của lớp bất hợp pháp đổi mạnh"
+   ],
+   [
+    "Đối chứng: giao dịch hợp pháp cùng cỡ mẫu (100 lần lấy mẫu)",
+    "PSI 0.405 (phân vị 97.5% = 0.441); KS 0.123; p một phía = 0.0099 (giá trị nhỏ nhất có thể với 100 lần)",
+    "Lớp hợp pháp đổi ít hơn nhiều; drift tập trung ở lớp bất hợp pháp"
+   ],
+   [
+    "Tương quan hạng của Cohen's d (đặc trưng phân biệt hai lớp)",
+    "Trước so với sau: 0.680 (khoảng bootstrap theo hàng [0.595; 0.732]); hai nửa của giai đoạn trước: 0.889; hai nửa của giai đoạn sau: 0.443. Jaccard top-10: 0.250; 0.429; 0.053",
+    "Không kết luận được: ước lượng d trong giai đoạn sau nhiễu vì chỉ có 169 ca"
+   ],
+   [
+    "Bộ phân loại hai mẫu (AUC phân biệt “trước” và “sau”, hoán vị 30 lần)",
+    "Bất hợp pháp 1.000 (p = 0.032); hợp pháp cùng cỡ mẫu 1.000 (p = 0.032)",
+    "Bão hòa ở cả hai lớp; không có giá trị phân biệt"
+   ],
+   [
+    "PR-AUC của XGBoost trên giai đoạn sau (3 seed; tỷ lệ nền 0.0253)",
+    "Huấn luyện trên mốc 35–42: 0.382. Huấn luyện trên mốc 1–34: 0.046. Học trong giai đoạn sau, bỏ ra từng mốc: 0.802. Học trong giai đoạn trước, bỏ ra từng mốc: 0.952",
+    "Dữ liệu gần có giá trị hơn nhiều dữ liệu cũ; các ca sau mốc 43 học được nhưng theo quy luật khác"
+   ]
+  ],
+  "src": "Bảng 16 (tab:labelcond)",
+  "ci": "none",
+  "numbers": {
+   "src": "notebooks/ie105_v3_0_drift_bootstrap.ipynb (output đã lưu); Bảng 16",
+   "illicit_mean_psi": 1.4254,
+   "illicit_median_psi": 0.6072,
+   "illicit_frac_psi_gt_025": 0.7091,
+   "illicit_mean_ks": 0.4143,
+   "null_licit_mean_psi": 0.4052,
+   "ratio_illicit_to_null": 3.517769,
+   "pre_to_post_pr_auc": 0.3818,
+   "train1_34_to_post_pr_auc": 0.0457,
+   "within_post_loto_pr_auc": 0.8018,
+   "within_pre_loto_pr_auc": 0.9523
+  }
+ }
+}

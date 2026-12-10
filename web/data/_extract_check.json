@@ -1,0 +1,374 @@
+{
+ "tables": [
+  {
+   "label": "tab:p0p1",
+   "number": "5",
+   "n_numbers": 19,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:p1",
+   "number": "6",
+   "n_numbers": 106,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:pv",
+   "number": "7",
+   "n_numbers": 138,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:boot43",
+   "number": "8",
+   "n_numbers": 31,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:pairs43",
+   "number": "9",
+   "n_numbers": 66,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:A1",
+   "number": "A.1",
+   "n_numbers": 76,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:bootsignals",
+   "number": "19",
+   "n_numbers": 57,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:signals",
+   "number": "10",
+   "n_numbers": 48,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:injperf",
+   "number": "22",
+   "n_numbers": 36,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:injtpr",
+   "number": "23",
+   "n_numbers": 33,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:ae",
+   "number": "24",
+   "n_numbers": 43,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:labelcond",
+   "number": "16",
+   "n_numbers": 39,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:bootcost",
+   "number": "18",
+   "n_numbers": 123,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:cost43",
+   "number": "11",
+   "n_numbers": 143,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:costvsc0",
+   "number": "12",
+   "n_numbers": 77,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:bootf1",
+   "number": "17",
+   "n_numbers": 30,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:rolling",
+   "number": "13",
+   "n_numbers": 74,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:rollboot",
+   "number": "14",
+   "n_numbers": 78,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:rollpairs",
+   "number": "15",
+   "n_numbers": 38,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:D1",
+   "number": "D.1",
+   "n_numbers": 138,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:schedules",
+   "number": "20",
+   "n_numbers": 198,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:schedcost",
+   "number": "21",
+   "n_numbers": 89,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:aml",
+   "number": "25",
+   "n_numbers": 41,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:rq",
+   "number": "1",
+   "n_numbers": 17,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:hypotheses",
+   "number": "26",
+   "n_numbers": 53,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:modelcard",
+   "number": "27",
+   "n_numbers": 59,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:riskreg",
+   "number": "28",
+   "n_numbers": 86,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:findings",
+   "number": "29",
+   "n_numbers": 32,
+   "ok": true,
+   "missing": []
+  },
+  {
+   "label": "tab:validation",
+   "number": "30",
+   "n_numbers": 29,
+   "ok": true,
+   "missing": []
+  }
+ ],
+ "toc": [
+  {
+   "label": "sec:intro",
+   "number": "1",
+   "ok": true
+  },
+  {
+   "label": "sec:scope",
+   "number": "1.4",
+   "ok": true
+  },
+  {
+   "label": "sec:lit",
+   "number": "2",
+   "ok": true
+  },
+  {
+   "label": "sec:lit-xai",
+   "number": "2.4",
+   "ok": true
+  },
+  {
+   "label": "sec:data",
+   "number": "3",
+   "ok": true
+  },
+  {
+   "label": "sec:method",
+   "number": "4",
+   "ok": true
+  },
+  {
+   "label": "sec:protocols",
+   "number": "4.1",
+   "ok": true
+  },
+  {
+   "label": "sec:metrics",
+   "number": "4.3",
+   "ok": true
+  },
+  {
+   "label": "sec:signals",
+   "number": "4.4",
+   "ok": true
+  },
+  {
+   "label": "sec:policies",
+   "number": "4.5",
+   "ok": true
+  },
+  {
+   "label": "sec:bootstrap",
+   "number": "4.7",
+   "ok": true
+  },
+  {
+   "label": "sec:results",
+   "number": "5",
+   "ok": true
+  },
+  {
+   "label": "sec:rq1",
+   "number": "5.1",
+   "ok": true
+  },
+  {
+   "label": "sec:rq2",
+   "number": "5.2",
+   "ok": true
+  },
+  {
+   "label": "sec:rq3",
+   "number": "5.3",
+   "ok": true
+  },
+  {
+   "label": "sec:rq4",
+   "number": "5.4",
+   "ok": true
+  },
+  {
+   "label": "sec:labelcond",
+   "number": "5.5",
+   "ok": true
+  },
+  {
+   "label": "sec:bootext",
+   "number": "5.6",
+   "ok": true
+  },
+  {
+   "label": "sec:schedules",
+   "number": "5.7",
+   "ok": true
+  },
+  {
+   "label": "sec:injected",
+   "number": "5.8",
+   "ok": true
+  },
+  {
+   "label": "sec:ae",
+   "number": "5.9",
+   "ok": true
+  },
+  {
+   "label": "sec:amlworld",
+   "number": "5.10",
+   "ok": true
+  },
+  {
+   "label": "sec:governance",
+   "number": "6",
+   "ok": true
+  },
+  {
+   "label": "sec:discussion",
+   "number": "7",
+   "ok": true
+  },
+  {
+   "label": "sec:limits",
+   "number": "8",
+   "ok": true
+  },
+  {
+   "label": "sec:conclusion",
+   "number": "9",
+   "ok": true
+  },
+  {
+   "label": "app:rfstep",
+   "number": "A",
+   "ok": true
+  },
+  {
+   "label": "app:psi",
+   "number": "B",
+   "ok": true
+  },
+  {
+   "label": "app:policies",
+   "number": "C",
+   "ok": true
+  },
+  {
+   "label": "app:rolling",
+   "number": "D",
+   "ok": true
+  },
+  {
+   "label": "app:repro",
+   "number": "E",
+   "ok": true
+  },
+  {
+   "label": "app:schedcost",
+   "number": "F",
+   "ok": true
+  }
+ ],
+ "leftovers": [],
+ "consistency": {
+  "tau_all_match": true,
+  "n_alarm_all_match": true
+ }
+}
